@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مذاكرة SHRM BASK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and focused
+   IDEA the BASK honeycomb from the book, turned into a study map that fills as you master topics
+   PICTURE large honeycomb of 24 topic cells coloured by group; filled = mastered
+   COLOUR warm paper ground, soft ink, the book's group colours softened (navy, violet, graphite, three greens)
+   TYPE Readex Pro headings + IBM Plex Sans Arabic text
+   LAYOUT top bar with progress and timer; map first; study view = side list + reading column */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#16181d);--surf:light-dark(#fbfaf6,#1e2128);--surf2:light-dark(#ecE9df,#252932);--ink:light-dark(#272a30,#e4e1d9);--mut:light-dark(#5e636c,#a2a6ad);--line:light-dark(#dcd8cc,#33373f);--acc:light-dark(#b0742c,#e0a65c);--ok:light-dark(#2f7d55,#6cc596);--bad:light-dark(#b04a3c,#e58a7c);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:30px;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-block}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surf2);padding:4px;border-radius:12px}
+.tabs a{padding:8px 14px;border-radius:9px;text-decoration:none;color:var(--mut);font-weight:500;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--surf);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px}
+.pill b{font-variant-numeric:tabular-nums;font-size:15px;min-width:3.2em;text-align:center}
+.ib{width:36px;height:36px;border-radius:999px;border:0;background:var(--surf2);display:grid;place-items:center;font-size:15px}
+.ib:hover{background:var(--line)}
+.tlabel{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.top{position:static}.side{top:12px}}
+</style>
+<header class="top"><div class="topin">
+  <div class="brand"><i></i>مذاكرة SHRM BASK</div>
+  <nav class="tabs" id="tabs">
+    <a href="#map" data-v="map">الخريطة</a>
+    <a href="#study" data-v="study">المذاكرة</a>
+    <a href="#cards" data-v="cards">البطاقات</a>
+    <a href="#quiz" data-v="quiz">الاختبار</a>
+  </nav>
+  <div class="tools">
+    <div class="pill" title="مؤقت المذاكرة (بومودورو)"><span class="tlabel" id="tmode">تركيز</span><b id="tclock">25:00</b><button class="ib" id="tgo" aria-label="تشغيل المؤقت">▶</button><button class="ib" id="treset" aria-label="إعادة المؤقت">↺</button></div>
+    <div class="pill" title="حجم الخط"><span class="tlabel">الخط</span><button class="ib" id="fminus" aria-label="تصغير الخط">أ-</button><button class="ib" id="fplus" aria-label="تكبير الخط">أ+</button></div>
+  </div>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,4.4vw,46px)}
+.hero p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.big{text-align:center}
+.big b{display:block;font-family:"Readex Pro",sans-serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--acc)}
+.big span{font-size:14px;color:var(--mut)}
+.seg{display:flex;gap:3px;height:10px;border-radius:99px;overflow:hidden;margin:0 0 26px;background:var(--surf2)}
+.seg i{display:block;height:100%}
+#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grp{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px}
+.grp.k{background:color-mix(in srgb,var(--c) 7%,var(--surf))}
+.row{font-size:14px;color:var(--mut);margin:26px 0 10px;font-weight:500}
+.intro{display:flex;gap:18px;align-items:center}
+.gl h3{font-size:18px;display:flex;gap:8px;align-items:center}
+.gl h3::before{content:"";width:14px;height:16px;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.gl p{margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.5}
+.comb{display:flex;flex-wrap:wrap;gap:6px}
+.hex{position:relative;width:100px;height:113px;border:0;padding:0;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .2s}
+.hex:hover{transform:translateY(-3px)}
+.hex .in{position:absolute;inset:2.5px;clip-path:inherit;background:var(--surf);display:grid;place-items:center;align-content:center;gap:2px;padding:18px 8px;font-size:13px;line-height:1.35;font-weight:500;text-align:center}
+.hex.seen .in{background:color-mix(in srgb,var(--c) 16%,var(--surf))}
+.hex.done .in{background:var(--c);color:#fff}
+.hex small{font-size:12px;opacity:.8;font-weight:400}
+.hex:focus-visible{outline:0;filter:drop-shadow(0 0 0 var(--acc)) brightness(1.1)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut);margin-top:18px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{width:14px;height:16px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 20px;font-weight:700;min-height:46px;text-decoration:none}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:1060px){#groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#groups{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.big{text-align:start}}
+</style>
+<main class="wrap">
+<section class="view" id="v-map">
+  <div class="hero">
+    <div>
+      <h1>خريطة نموذج المهارات والمعارف</h1>
+      <p>كل خلية موضوع من الكتاب. افتحها لتقرأ الشرح المبسّط والأمثلة، ثم اختبر نفسك. عندما تتقن الموضوع تمتلئ الخلية بلونها.</p>
+      <p style="margin-top:6px;font-size:15px">اختبارك: <b>SHRM-CP باللغة العربية</b>. ركّز على مؤشرات الإتقان «لجميع المتخصصين» (التنفيذ والتطبيق)، وتعامل مع المصطلحات الإنجليزية بين القوسين كمساعد فقط.</p>
+      <p class="n26">نسخة BASK 2026 فيها 8 كفاءات سلوكية: دمجت «التنوع والإنصاف والشمولية» و«العقلية العالمية» في كفاءة واحدة اسمها «العقلية الشاملة». التفاصيل في موضوع «نموذج BASK».</p>
+      <p style="margin-top:14px"><a class="cta" id="resume" href="#study">ابدأ المذاكرة ←</a></p>
+    </div>
+    <div class="intro"><div id="introhex"></div><div class="big"><b id="pct">0%</b><span id="pcttxt">0 من 23 موضوعًا متقنًا</span></div></div>
+  </div>
+  <div class="seg" id="seg"></div>
+  <div id="groups"></div>
+  <div class="legend"><span><i style="background:var(--line)"></i>لم يُفتح</span><span><i style="background:color-mix(in srgb,var(--acc) 30%,var(--surf))"></i>قيد المذاكرة</span><span><i style="background:var(--acc)"></i>متقن</span></div>
+  <p class="note">الشروح والأمثلة والأسئلة مبسّطة ومكتوبة للمذاكرة استنادًا إلى محتوى الكتاب، والأمثلة افتراضية للتوضيح.</p>
+</section>
+
+<style>
+.study{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding-inline-end:6px}
+.side h4{margin:14px 0 4px;font-size:13px;color:var(--mut);font-weight:500}
+.side a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.4}
+.side a:hover{background:var(--surf2)}
+.side a.on{background:var(--surf);box-shadow:inset 3px 0 0 var(--c)}
+.side a i{flex:none;width:11px;height:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--line)}
+.side a.done i{background:var(--c)}
+.pick{display:none;width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);margin-bottom:16px;min-height:46px}
+.art{font-size:var(--fs);max-width:76ch}
+.band{background:var(--c);color:#fff;border-radius:18px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset-inline-start:-30px;bottom:-40px;width:170px;height:190px;background:rgb(255 255 255/.12);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.band small{opacity:.85;font-size:14px}
+.band h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0 10px}
+.band p{margin:0;font-size:1.05em;max-width:56ch;position:relative;z-index:1}
+.sec{margin-top:30px}
+.sec>h3{font-size:1.15em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sec>h3 span{font-size:13px;font-weight:500;color:var(--mut);font-family:"IBM Plex Sans Arabic",sans-serif}
+.def{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0}
+.hook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:color-mix(in srgb,var(--acc) 12%,var(--surf));border-radius:14px;padding:16px 20px;margin-top:14px}
+@media(max-width:600px){.hook{grid-template-columns:minmax(0,1fr);gap:4px}}
+.hook b{font-family:"Readex Pro",sans-serif;color:var(--acc);white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.toc button{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 14px;font-size:14px;min-height:38px}
+.toc button:hover{border-color:var(--c)}
+.pis{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--ok) 8%,var(--surf));border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}
+.pis b{font-size:.88em;color:var(--ok)}
+.pis ul,.adv ul{margin:6px 0 0;padding-inline-start:20px;font-size:.9em;line-height:1.7}
+.adv{margin-top:8px;font-size:.92em}
+.adv summary{cursor:pointer;color:var(--mut);padding:6px 0;min-height:36px}
+.ccard{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.ccard>h4{margin:0;font-size:1.08em;font-family:"Readex Pro",sans-serif;display:flex;gap:10px;align-items:center}
+.ccard>h4 span{font-size:12.5px;font-weight:500;color:var(--mut);font-family:"IBM Plex Sans Arabic",sans-serif;background:var(--surf2);border-radius:99px;padding:1px 9px}
+.ccard>p{margin:4px 0 12px;color:var(--mut);font-size:.92em}
+.scroll{overflow-x:auto;max-width:100%}
+.items.wide{grid-template-columns:minmax(0,1fr)}
+.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:.9em;line-height:1.65}
+.rows dt{font-weight:700;color:var(--c)}
+.rows dd{margin:0}
+.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9em;min-width:560px}
+.cmp th{background:var(--c);color:#fff;text-align:start;padding:8px 10px}
+.cmp td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.note26{margin-top:14px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 13%,var(--surf));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);font-size:.95em}
+.n26{margin-top:10px!important;font-size:14.5px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,var(--surf));color:var(--ink)!important}
+.addtag{font-size:11.5px;font-weight:500;color:var(--mut);background:var(--surf2);border-radius:99px;padding:1px 8px;white-space:nowrap}
+@media(max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dd{margin-bottom:6px}}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.item{border-radius:12px;background:var(--bg);padding:12px 14px;border-inline-start:3px solid var(--c)}
+.item b{display:block;font-family:"Readex Pro",sans-serif;font-weight:600;margin-bottom:2px}
+.item p{margin:0;font-size:.92em;line-height:1.7}
+.item .ex{margin-top:8px;background:var(--surf)}
+.card .pis ul{color:var(--ink)}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 4px;font-size:1em;font-family:"Readex Pro",sans-serif}
+.card p{margin:0;color:var(--mut);font-size:.94em;line-height:1.65}
+.ex{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surf2);font-size:.92em;line-height:1.65}
+.ex::before{content:"مثال: ";font-weight:700;color:var(--c)}
+.cons{display:flex;flex-direction:column;gap:10px}
+.con{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.con h4{margin:0 0 8px;font-size:1em;font-family:"Readex Pro",sans-serif;display:flex;gap:8px;align-items:center}
+.con h4::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);transform:rotate(45deg);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.84em;background:color-mix(in srgb,var(--c) 11%,var(--surf));border:1px solid color-mix(in srgb,var(--c) 24%,transparent);padding:2px 10px;border-radius:999px;line-height:1.7}
+.scene{border-inline-start:4px solid var(--c);background:var(--surf);border-radius:0 14px 14px 0;padding:16px 20px}
+.scene p{margin:0}
+.q{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;line-height:1.5}
+.opt:hover{border-color:var(--mut)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surf))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surf))}
+.qt{display:inline-block;font-size:12.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surf));border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.why{margin-top:10px;font-size:.92em;color:var(--mut);display:none}
+.why.on{display:block}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--surf);border-radius:12px;padding:10px 18px;min-height:46px;font-weight:500}
+.btn:hover{border-color:var(--mut)}
+.btn.main{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.btn.main.is{background:var(--surf);color:var(--ok);border-color:var(--ok)}
+@media(max-width:900px){.study{grid-template-columns:minmax(0,1fr)}.side{display:none}.pick{display:block}}
+</style>
+<section class="view" id="v-study">
+  <div class="study">
+    <aside class="side" id="side"></aside>
+    <div><select class="pick" id="pick" aria-label="اختر الموضوع"></select><article class="art" id="art"></article></div>
+  </div>
+</section>
+
+<style>
+.cardsbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.cardsbar select{font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);min-height:44px}
+.fc{position:relative;min-height:320px;border-radius:22px;background:var(--surf);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:40px clamp(20px,5vw,60px);cursor:pointer;overflow:hidden;max-width:820px;margin:0 auto}
+.fc::before{content:"";position:absolute;top:-50px;inset-inline-end:-40px;width:180px;height:200px;background:color-mix(in srgb,var(--c) 18%,transparent);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.fc .tag{position:absolute;top:16px;inset-inline-start:20px;font-size:13px;color:var(--c);font-weight:700}
+.fc .front{font-family:"Readex Pro",sans-serif;font-size:clamp(26px,4vw,40px);line-height:1.3}
+.fc .back{font-size:clamp(17px,2vw,20px);line-height:1.8;max-width:56ch}
+.fc .back em{display:block;margin-top:12px;font-style:normal;font-size:.88em;color:var(--mut)}
+.fc .hint{position:absolute;bottom:14px;inset-inline:0;font-size:13px;color:var(--mut)}
+.fcnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.fcnav .cnt{align-self:center;color:var(--mut);font-variant-numeric:tabular-nums;min-width:6em;text-align:center}
+.fadein{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+<section class="view" id="v-cards">
+  <div class="hero" style="margin-bottom:14px"><div><h1>بطاقات الحفظ السريع</h1><p>انقر البطاقة أو اضغط المسافة لقلبها. صنّف كل بطاقة: «أعرفها» أو «أراجعها لاحقًا». الأسهم للتنقل.</p></div><div class="big"><b id="known">0</b><span>بطاقة محفوظة</span></div></div>
+  <div class="cardsbar">
+    <select id="cfilter" aria-label="تصفية البطاقات"></select>
+    <button class="btn" id="cshuf">خلط البطاقات</button>
+    <button class="btn" id="conly">المراجعة فقط</button>
+  </div>
+  <div class="fc" id="fc" tabindex="0" role="button" aria-label="اقلب البطاقة"></div>
+  <div class="fcnav">
+    <button class="btn" id="cprev">→ السابقة</button>
+    <button class="btn" id="cagain">أراجعها لاحقًا</button>
+    <span class="cnt" id="ccount"></span>
+    <button class="btn main" id="cknow" style="--c:var(--ok)">أعرفها ✓</button>
+    <button class="btn" id="cnext">التالية ←</button>
+  </div>
+</section>
+
+<style>
+.qz{max-width:820px;margin:0 auto}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar{height:8px;background:var(--surf2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qbig{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);font-size:var(--fs)}
+.qbig .from{font-size:13px;color:var(--c);font-weight:700}
+.qbig h2{font-size:clamp(20px,2.4vw,26px);margin:8px 0 18px;line-height:1.5}
+.res{text-align:center;padding:20px 0}
+.res b{font-family:"Readex Pro",sans-serif;font-size:clamp(48px,8vw,80px);color:var(--acc);display:block;line-height:1.1}
+.rev{text-align:start;margin-top:20px}
+.rev div{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.rev a{color:var(--acc)}
+</style>
+<section class="view" id="v-quiz">
+  <div class="qz">
+    <div class="qhead"><h1 style="font-size:clamp(28px,4vw,40px)">اختبار شامل</h1>
+      <div class="cardsbar" style="margin:0"><select id="qfilter" aria-label="نطاق الأسئلة"></select><select id="qtype" aria-label="نوع الأسئلة"><option value="all">مواقف + معرفة</option><option value="sj">أسئلة المواقف فقط</option><option value="q">أسئلة المعرفة فقط</option></select><select id="qn" aria-label="عدد الأسئلة"><option value="10">10 أسئلة</option><option value="20">20 سؤالًا</option><option value="40">40 سؤالًا</option></select><button class="btn main" id="qstart" style="--c:var(--ink);color:var(--bg)">اختبار جديد</button></div></div>
+    <div class="bar"><i id="qbar" style="width:0"></i></div>
+    <div id="qbox"></div>
+  </div>
+</section>
+</main>
+
+<script>window.BK={};</script>
+<script src="data-lead.js"></script>
+<script src="data-inter.js"></script>
+<script src="data-biz.js"></script>
+<script src="data-ppl.js"></script>
+<script src="data-ppl2.js"></script>
+<script src="data-org2.js"></script>
+<script src="data-org.js"></script>
+<script src="data-wp.js"></script>
+<script src="data-gloss.js"></script>
+<script src="data-extra.js"></script>
+<script src="data-ai.js"></script>
+<script src="data-focus.js"></script>
+<script>
+{
+const G={
+ base:{n:"مدخل النموذج",d:"فكرة النموذج وطريقة تنظيمه",c:"#a8742f"},
+ lead:{n:"مجموعة القيادة",d:"كفاءات سلوكية: قيادة، أخلاق، شمولية",c:"#34558b"},
+ inter:{n:"العلاقات بين الأشخاص",d:"كفاءات سلوكية: علاقات، تواصل، نظرة عالمية",c:"#6f5bab"},
+ biz:{n:"مجموعة الأعمال",d:"كفاءات سلوكية: ذكاء تجاري، تشاور، تحليل",c:"#596270"},
+ ppl:{n:"المعرفة: الموظفون",d:"الخبرة الفنية — 5 مجالات وظيفية",c:"#3a8a63"},
+ org:{n:"المعرفة: المؤسسة",d:"الخبرة الفنية — 5 مجالات وظيفية",c:"#2f7f7c"},
+ wp:{n:"المعرفة: مكان العمل",d:"الخبرة الفنية — 3 مجالات مطلوبة",c:"#5f8a3c"}
+};
+const T=[
+{id:"intro",g:"base",n:"نموذج BASK",s:"النجاح في الموارد البشرية = ما تعرفه (المعرفة) + ما تفعله (السلوك).",
+d:"نموذج المهارات والمعارف التطبيقية (SHRM BASK) هو الإطار الذي تبني عليه SHRM اختباري SHRM-CP (للأدوار التنفيذية) وSHRM-SCP (للأدوار الإستراتيجية). يضم 9 كفاءات سلوكية في 3 مجموعات، وكفاءة فنية واحدة هي «الخبرة في الموارد البشرية» مقسّمة إلى 14 مجالًا وظيفيًا ضمن 3 مجالات معرفية.",
+h:"تذكّر الرقم 9 + 1 = 14: تسع كفاءات سلوكية، وكفاءة فنية واحدة، تتفرع إلى 14 مجالًا وظيفيًا. ومجموعات السلوك الثلاث: «قِ عَ أَ» = قيادة، علاقات، أعمال.",
+sub:[["الكفاءة","مجموعة مترابطة من المعارف والمهارات والقدرات والخصائص الأخرى (KSAOs) التي تُنتج سلوكًا فعّالًا في العمل.","«القدرة التحليلية» كفاءة: تشمل معرفة تصميم البحوث + مهارة التفكير النقدي + القدرة على الاستنتاج."],
+["الكفاءات السلوكية","تصف «كيف» يطبّق المتخصص معرفته، وتنطبق على وظائف كثيرة لا على الموارد البشرية وحدها.","«التواصل» سلوك يحتاجه أخصائي الرواتب ومدير المبيعات معًا."],
+["الكفاءة الفنية","«الخبرة في الموارد البشرية»: تصف «ماذا» يعرف المتخصص من مبادئ وممارسات المهنة.","معرفة طريقة حساب نطاقات الرواتب أو خطوات الامتثال لقوانين العمل."],
+["مكوّنات كل كفاءة","تعريف + مفاهيم رئيسية + كفاءات فرعية + مؤشرات إتقان (لكل المتخصصين، وأخرى للمستوى المتقدم).","مؤشر لكل المتخصصين: «يطبّق السياسة». مؤشر متقدم: «يضع السياسة ويشرف عليها»."]],
+c:[["المجالات المعرفية الثلاثة","الموظفون، المؤسسة، مكان العمل","مجال «الموظفون» يضم: الإستراتيجية، الاستقطاب، المشاركة والاستبقاء، التعلم والتطور، إجمالي المكافآت."],
+["تاريخ النموذج","بدأ البحث 2011، نموذج الكفاءات، BoCK، BASK، تحديث 2021–2022","شارك أكثر من 32 ألف متخصص في استبيان 2012 للتحقق من أهمية الكفاءات."],
+["مستويا الإتقان","جميع المتخصصين (تنفيذي)، المستوى المتقدم (إستراتيجي)","SHRM-CP يركّز على التنفيذ اليومي، وSHRM-SCP على وضع التوجه والإشراف."]],
+sc:"تقدّمت «سارة» لاختبار SHRM-CP. سؤال يصف مديرًا يرفض مبادرة جديدة: إن كان السؤال عن «كيف تقنعه» فهو يقيس كفاءة سلوكية (التأثير/التواصل)، وإن كان عن «ما القانون الذي ينطبق» فهو يقيس الكفاءة الفنية.",
+q:[["كم عدد الكفاءات السلوكية في نموذج BASK؟",["تسع كفاءات","ثماني كفاءات","أربع عشرة كفاءة","ثلاث كفاءات"],0,"تسع كفاءات سلوكية موزّعة على ثلاث مجموعات (القيادة، العلاقات بين الأشخاص، الأعمال)."],
+["ما اسم الكفاءة الفنية الوحيدة في النموذج؟",["الخبرة في الموارد البشرية","الذكاء التجاري","إدارة القوى العاملة","القدرة التحليلية"],0,"الخبرة في الموارد البشرية، وتنقسم إلى 14 مجالًا وظيفيًا."],
+["الكفاءات السلوكية تجيب أساسًا عن سؤال:",["كيف يطبّق المتخصص معرفته؟","ماذا يعرف المتخصص؟","من يتخذ القرار؟","متى تُطبّق القوانين؟"],0,"الفنية = «ماذا»، والسلوكية = «كيف»."]]},
+
+{id:"lead-nav",g:"lead",n:"القيادة والتوجيه",s:"وضع رؤية للموارد البشرية تخدم إستراتيجية المؤسسة، وقيادة الناس والتغيير لتحقيقها.",
+d:"المعارف والمهارات اللازمة لصياغة رؤية ورسالة مؤثرة للموارد البشرية متوافقة مع توجه المؤسسة وثقافتها، وتحقيق الأهداف، وقيادة التحول، وتوجيه المؤسسة، وإدارة تنفيذ مبادرات الموارد البشرية.",
+h:"الفروع الأربعة «ت ر إ ت»: توجيه المؤسسة، الرؤية، إدارة المبادرات، التأثير.",
+sub:[["توجيه المؤسسة","العمل بذكاء داخل هرمية المؤسسة وأنظمتها وسياساتها، الرسمية وغير الرسمية.","قبل طرح نظام عمل مرن، يعرف الأخصائي أن المدير المالي صاحب القرار الفعلي فيبدأ بإقناعه."],
+["الرؤية","وضع رؤية وأهداف طويلة المدى للموارد البشرية تدعم إستراتيجية المؤسسة.","المؤسسة تتوسع خليجيًا، فتضع الموارد البشرية رؤية «جاهزية القادة المحليين خلال 3 سنوات»."],
+["إدارة مبادرات الموارد البشرية","تنفيذ مشاريع الموارد البشرية المتوافقة مع الأهداف ومتابعتها.","إطلاق نظام تقييم أداء جديد بخطة زمنية وميزانية ومسؤوليات واضحة."],
+["التأثير","إلهام الزملاء والقادة لتبنّي الرؤية والسعي إليها.","عرض بيانات دوران الموظفين على الإدارة العليا لإقناعها بتمويل برنامج استبقاء."]],
+c:[["نظريات القيادة","الظرفية، التحويلية، التشاركية، الشاملة، التبادل بين القائد والعضو (LMX)، الخدمية، التبادلية، السمات، الطوارئ (فيدلر)","القيادة الظرفية: المدير يعطي تعليمات دقيقة للموظف الجديد، ويفوّض الموظف الخبير. التبادلية: مكافأة مقابل تحقيق الهدف. التحويلية: إلهام برؤية تتجاوز المصلحة الشخصية."],
+["تقنيات إدارة الموظفين","التوجيه، التدريب، الدعم، التفويض، الإرشاد","موظف متحمس قليل الخبرة يحتاج «التوجيه»، وموظف خبير فاتر الحماس يحتاج «الدعم»."],
+["نظريات التحفيز","تحديد الأهداف، التوقع (فروم)، الإسناد، تقرير المصير، الإنصاف (آدامز)، العاملين لهيرزبرج","هيرزبرج: الراتب «عامل صحي» يمنع الاستياء، أما التقدير والمسؤولية فـ«محفّزات». الإنصاف: يغضب الموظف إن عرف أن زميله يتقاضى أكثر مقابل جهد مماثل."],
+["تقنيات التأثير والإقناع","الجاذبية الشخصية، تشكيل الائتلافات، القيادة بالقدوة، الإقناع المنطقي","لتمرير سياسة جديدة يجمع الأخصائي تأييد ثلاثة مديرين أقسام قبل عرضها (تشكيل ائتلاف)."],
+["صفات القيادة الشخصية","الرؤية، التحفيز الذاتي، الانضباط الذاتي، المجازفة، التعلم المستمر، عقلية النمو","مدير يرى الفشل في مشروع تجريبي فرصة للتعلم لا وصمة: هذه عقلية النمو."]],
+sc:"تريد شركة «الواحة للتقنية» التحول إلى العمل الهجين. أخصائية الموارد البشرية تربط المبادرة بهدف الشركة في جذب المواهب (رؤية)، وتعرف من يملك القرار (توجيه)، وتبني تحالفًا مع مديري الأقسام (تأثير)، ثم تدير التنفيذ بخطة مرحلية (إدارة المبادرات).",
+q:[["حسب هيرزبرج، أي مما يلي «عامل صحي» وليس محفّزًا؟",["ظروف العمل والراتب","التقدير","الإنجاز","المسؤولية"],0,"العوامل الصحية تمنع عدم الرضا، لكنها لا تصنع حماسًا. المحفزات هي الإنجاز والتقدير والمسؤولية والنمو."],
+["مدير يكافئ فريقه بمكافأة مالية عند بلوغ الأهداف الشهرية. هذا نمط القيادة:",["التبادلية","التحويلية","الخدمية","الشاملة"],0,"التبادلية تقوم على تبادل واضح: أداء مقابل مكافأة."],
+["نظرية التوقع (فروم) تفترض أن الدافعية تعتمد على:",["الاعتقاد بأن الجهد يقود لأداء يقود لمكافأة ذات قيمة","مقارنة الموظف نفسه بزملائه","إشباع الحاجات بالترتيب","سمات القائد الفطرية"],0,"التوقع × الوسيلة × القيمة. أما المقارنة بالزملاء فهي نظرية الإنصاف."]]},
+
+{id:"ethics",g:"lead",n:"الممارسات الأخلاقية",s:"نزاهة شخصية ومهنية عالية، والعمل كضمير أخلاقي للمؤسسة.",
+d:"المعارف والمهارات اللازمة لتبنّي مستويات عالية من النزاهة الشخصية والمهنية، والعمل كوكيل أخلاقي يعزز القيم الأساسية والنزاهة والمساءلة على مستوى المؤسسة كلها.",
+h:"ثلاث دوائر تتسع: «أنا» (نزاهة شخصية) ← «عملي» (نزاهة مهنية) ← «مؤسستي» (الوكيل الأخلاقي).",
+sub:[["النزاهة الشخصية","إظهار نزاهة عالية في العلاقات والسلوك الشخصي، مع الوعي بالذات والتحيزات.","الأخصائي يعترف بخطأ في حساب إجازة موظف ويصححه فورًا بدل إخفائه."],
+["النزاهة المهنية","إظهار نزاهة عالية في العلاقات والقرارات المهنية، وتجنّب تضارب المصالح.","رفض هدية ثمينة من شركة توظيف تتنافس على عقد مع المؤسسة."],
+["الوكيل الأخلاقي","بناء بيئة أخلاقية، وضمان أن السياسات والممارسات تعكس القيم المعلنة.","إنشاء قناة إبلاغ سرية عن المخالفات مع حماية المبلّغين من الانتقام."]],
+c:[["مبادئ الأخلاق في العمل","الشفافية، الموثوقية، تضارب المصالح","مدير التوظيف يُطلب منه مقابلة ابن عمه: يفصح عن القرابة وينسحب من لجنة القرار."],
+["مبادئ الخصوصية وسياساتها","عدم الكشف عن الهوية، السرية، سياسات القبول والرفض (Opt-in / Opt-out)","استبيان المشاركة يُدار دون أسماء، ولا تُعرض نتائج أي فريق يقل عن 5 أشخاص لحماية الهوية."],
+["الضوابط الأخلاقية الداخلية","حماية سرية بيانات الموظفين، معايير التحقيقات","ملفات التحقيق تُحفظ بصلاحيات محدودة، ويُطّلع عليها من يحتاجها فقط."]],
+sc:"طلب الرئيس التنفيذي من أخصائية الموارد البشرية الاطلاع على نتائج الاستبيان السري لموظف بعينه. التصرف الأخلاقي: توضيح أن الاستبيان وُعد بالسرية، وأن كسرها يهدم الثقة، مع اقتراح بديل مثل عرض النتائج المجمعة للقسم.",
+q:[["أخصائي توظيف اكتشف أن أحد المرشحين قريبه. التصرف الأنسب:",["الإفصاح عن القرابة والانسحاب من قرار الاختيار","إكمال المقابلة بموضوعية دون إخبار أحد","رفض المرشح تلقائيًا","تأجيل التوظيف"],0,"الإفصاح والتنحي هما أساس إدارة تضارب المصالح."],
+["دور «الوكيل الأخلاقي» يعني أساسًا:",["بناء بيئة وسياسات تعكس القيم الأخلاقية في المؤسسة كلها","الالتزام الشخصي بالصدق فقط","تمثيل الموظفين في النقابة","مراجعة العقود القانونية"],0,"الوكيل الأخلاقي يتجاوز سلوكه الشخصي إلى تشكيل ثقافة المؤسسة وأنظمتها."],
+["أي مما يلي مثال على مبدأ الخصوصية؟",["إخفاء هوية المشاركين في الاستبيانات","نشر رواتب الإدارة العليا","تقييم الأداء 360 درجة","الترقية حسب الأقدمية"],0,"عدم الكشف عن الهوية والسرية من مبادئ الخصوصية."]]},
+
+{id:"dei",g:"lead",n:"التنوع والإنصاف والشمولية",s:"بيئة يُعامل فيها الجميع بعدل واحترام، ويشعرون بالانتماء، ويسهمون بكامل طاقتهم.",
+d:"المعارف والمهارات اللازمة لخلق بيئة عمل يُعامل فيها كل فرد بإنصاف واحترام، ويحصل على فرص وموارد متكافئة، ويشعر بالانتماء، ويوظّف خلفيته وخصائصه الفريدة للإسهام في نجاح المؤسسة.",
+h:"التنوع = «من في الغرفة»، الشمولية = «هل لهم صوت فيها»، الإنصاف = «هل حصل كل منهم على ما يحتاجه ليصل».",
+sub:[["خلق ثقافة تتسم بالتنوع والشمولية","بيئة يشعر فيها كل فرد بالترحيب والاحترام والدعم والانتماء.","إطلاق مجموعات موارد الموظفين (ERGs) مثل مجموعة للأمهات العاملات أو للموظفين الجدد."],
+["ضمان تحقيق الإنصاف","معاملة عادلة في الوصول إلى المزايا والفرص والتقدم الوظيفي.","مراجعة الأجور تكشف فجوة بين الجنسين في الوظيفة نفسها، فتُوضع خطة تصحيح."],
+["ربط التنوع والإنصاف والشمولية بالأداء","إثبات أثر هذه الجهود على أهداف المؤسسة.","مقارنة ابتكار الفرق المتنوعة بغيرها، أو أثر الشمولية على معدلات الاستبقاء."]],
+c:[["خصائص القوة العاملة الديناميكية","تعدد الأجيال، تعدد الثقافات، تعدد اللغات، تعدد المواهب، تعدد الأجناس","فريق يضم جيل الألفية وجيل Z ومن يقتربون من التقاعد يحتاج قنوات تواصل وتدريب متنوعة."],
+["نُهج مكان العمل الشامل","الرعاية التنفيذية، المناصرة، التدريب على التحيزات غير الواعية، مجموعات موارد الموظفين، مقاييس التنوع، السلامة النفسية","السلامة النفسية: موظف جديد يقول في الاجتماع «لا أوافق» دون خوف من الإحراج أو العقاب."],
+["حلول المرونة في مكان العمل","غرفة الإرضاع، غرفة الصلاة، برايل وقارئ الشاشة، العرض النصي للحوار، منحدرات الكراسي المتحركة","إضافة ترجمة نصية فورية لاجتماعات الفيديو لموظف ضعيف السمع."],
+["عوائق التحيز الواعي وغير الواعي","القوالب النمطية، التمييز ضد المسنين، التحيز للمقربين، الاعتداءات المصغّرة، متلازمة المحتال، تزييف الهوية","الاعتداء المصغّر: قول «لغتك العربية ممتازة بالنسبة لأجنبي» لزميل نشأ في البلد."],
+["قياس الإنصاف وتعزيزه","مؤشر التعاطف، تنوع الموظفين في كل المستويات، مراجعة الأجور، تقارير الإنصاف في الأجور، الشفافية في الأجور، الاستبيانات","تقرير سنوي يقارن متوسط الأجر لكل فئة وظيفية حسب الجنس والجنسية."],
+["مزايا وبرامج داعمة","خيارات مقدّمي الرعاية، المرونة، الإجازة المدفوعة، سداد الرسوم الدراسية، تقويم المناسبات العالمية","تقويم يراعي الأعياد الدينية المختلفة عند تحديد مواعيد التدريب."],
+["مقاييس التنوع والإنصاف والشمولية","التنوع حسب الجنس والعرق، استبقاء الموظفين من خلفيات مختلفة، تنوع أصحاب المصلحة الخارجيين","نسبة النساء في المناصب القيادية ارتفعت من 12% إلى 20% خلال سنتين."]],
+sc:"لاحظت الموارد البشرية أن الموظفات يغادرن بعد الإجازة الوالدية أكثر من غيرهن. الحل: مقابلات خروج، ثم غرفة إرضاع، وعودة تدريجية بساعات مرنة، وقياس معدل الاستبقاء بعد سنة.",
+q:[["«الإنصاف» يختلف عن «المساواة» في أنه:",["يعطي كل فرد ما يحتاجه ليحصل على فرصة عادلة","يعطي الجميع الشيء نفسه تمامًا","يركّز على عدد الأقليات","يتجاهل الفروق الفردية"],0,"المساواة: الشيء نفسه للجميع. الإنصاف: ما يحتاجه كل فرد للوصول إلى فرصة متكافئة."],
+["شعور الموظف بأنه يستطيع الاعتراض أو الاعتراف بخطأ دون خوف يُسمّى:",["السلامة النفسية","الرعاية التنفيذية","التوجيه العكسي","تزييف الهوية"],0,"السلامة النفسية من أهم ركائز الثقافة الشاملة."],
+["أي مما يلي أداة لقياس الإنصاف؟",["مراجعة الأجور (Pay audit)","غرفة الصلاة","التدريب على التحيز","مجموعات موارد الموظفين"],0,"مراجعة الأجور تقيس الفجوات، أما الباقي فأدوات تعزيز."]]},
+
+{id:"rel",g:"inter",n:"إدارة العلاقات",s:"بناء شبكة علاقات داخل المؤسسة وخارجها، والعمل ضمن فريق، والتفاوض، وإدارة النزاعات.",
+d:"المعارف والمهارات اللازمة لإقامة شبكة علاقات مهنية داخل المؤسسة وخارجها، وبناء العلاقات والحفاظ عليها، والعمل كعضو فعّال في الفريق، وإدارة النزاعات مع دعم المؤسسة.",
+h:"خمس فروع «شبكة، بناء، فريق، تفاوض، نزاع». واستراتيجيات النزاع الخمس: «تنافس، تعاون، حل وسط، تجنب، استيعاب».",
+sub:[["إنشاء شبكات العلاقات","تأسيس شبكة مهنية فعّالة داخل المؤسسة وخارجها.","الانضمام لمجتمع مهني للموارد البشرية لتبادل الخبرات ومعرفة المواهب المتاحة."],
+["بناء العلاقات","بناء علاقات قوية والحفاظ عليها، ومنها العلاقات مع العاملين عن بُعد.","مكالمة أسبوعية قصيرة مع مدير فرع جدة لفهم احتياجاته."],
+["العمل الجماعي","المشاركة بفاعلية في الفرق وتكوينها وقيادتها.","تشكيل فريق متعدد الأقسام لتطوير برنامج التهيئة."],
+["التفاوض","الوصول إلى اتفاقات مقبولة للطرفين.","التفاوض مع مزوّد التأمين الطبي على تغطية أوسع بالسعر نفسه."],
+["إدارة النزاعات","تسوية النزاعات عبر البحث عن الاهتمامات المشتركة.","مديران يتنازعان على موظف متميز، فيُتفق على تقسيم وقته بين المشروعين لفترة محددة."]],
+c:[["أنواع النزاعات","نزاع العلاقة، نزاع المهمة، بين المؤسسات، داخل المؤسسة","نزاع مهمة: خلاف على أولوية مشروعين. نزاع علاقة: توتر شخصي بين زميلين."],
+["إستراتيجيات حل النزاعات","الاستيعاب، التعاون، الحل الوسط، المنافسة، التجنب","التعاون: البحث عن حل يحقق مصالح الطرفين كاملة. الحل الوسط: كل طرف يتنازل عن جزء. التجنب: مناسب إن كان الأمر تافهًا أو يحتاج تهدئة."],
+["تكتيكات التفاوض","تبنّي وجهات نظر بديلة، المساومة القائمة على المبادئ، المزايدة، المساومة على المصالح، المساومة على المواقف","المواقف: «أريد 20% زيادة». المصالح: «أحتاج دخلًا يغطي انتقالي لمدينة أغلى» فيُقترح بدل سكن بدل الزيادة."],
+["أساليب بناء الثقة","الذكاء العاطفي، الترابط، الصراحة، الشفافية، الاعتراف بنقاط القوة","مدير يشكر موظفه علنًا على فكرة محددة يكسب ثقته أكثر من مديح عام."]],
+sc:"يرفض مدير المبيعات سياسة الحضور الجديدة. بدل فرضها (منافسة)، تجلس معه الأخصائية لفهم مخاوفه: فريقه يعمل ميدانيًا. فتتفقان على استثناء موثّق للعمل الميداني (تعاون).",
+q:[["إستراتيجية النزاع التي تسعى إلى حل يحقق مصالح الطرفين كاملة:",["التعاون","الحل الوسط","الاستيعاب","التجنب"],0,"التعاون حازم ومتعاون معًا، ويبحث عن مكسب كامل للطرفين. الحل الوسط تنازل جزئي."],
+["التفاوض الذي يركّز على الاحتياجات الكامنة وراء المطالب يُسمّى:",["المساومة القائمة على المصالح","المساومة على المواقف","المزايدة","التجنب"],0,"المصالح تكشف «لماذا»، فتفتح حلولًا أكثر من المواقف الثابتة."],
+["خلاف بين زميلين حول طريقة تنفيذ مشروع هو نزاع:",["مهمة","علاقة","بين مؤسسات","هيكلي"],0,"نزاع المهمة حول العمل نفسه، ونزاع العلاقة حول الأشخاص."]]},
+
+{id:"comm",g:"inter",n:"التواصل",s:"رسائل موجزة وواضحة تناسب الجمهور، وإنصات حقيقي، ونقل المعلومة بين مستويات المؤسسة.",
+d:"المعارف والمهارات اللازمة لإعداد رسائل موجزة غنية بالمعلومات وتقديمها بفاعلية، والإنصات لشواغل الآخرين ومعالجتها، ونقل المعلومات بين مستويات المؤسسة ووحداتها وتوضيحها.",
+h:"الفروع الثلاثة: «أرسل، انقل، أنصت». وعناصر عملية التواصل: مصدر ← مرسِل ← رسالة ← متلقٍّ ← تعقيب.",
+sub:[["إيصال الرسائل","رسائل واضحة ومقنعة تناسب الموضوع والجمهور.","الإعلان عن تغيير التأمين: ملخص من 3 نقاط للموظفين، وتفاصيل التكلفة للإدارة المالية."],
+["تبادل المعلومات المؤسسية","توضيح الرسائل ونقلها عبر المستويات والوحدات.","ترجمة قرار مجلس الإدارة بخفض التكاليف إلى ما يعنيه عمليًا لكل قسم."],
+["الإنصات","فهم ما يقدمه الآخرون والتماس ملاحظاتهم.","إعادة صياغة شكوى الموظف: «إذن ما يزعجك هو تغيير الجدول دون إشعار؟»."]],
+c:[["عناصر التواصل","المصدر، المرسِل، المتلقي، الرسالة، التعقيبات","التعقيب (Feedback) يكشف إن فُهمت الرسالة. غيابه يعني أنك لا تعرف إن وصلت."],
+["أساليب التواصل العامة","تخطيط التواصل، الإنصات الفعّال، التحقق من الفهم، طرح الأسئلة","بعد شرح الإجراء الجديد: «لنتأكد معًا، ما أول خطوة ستقوم بها غدًا؟»."],
+["التواصل في المواقف الخاصة","تقديم الملاحظات، تيسير مجموعات التركيز، اجتماعات الموظفين، رواية القصص، خطط التواصل، تبسيط المصطلحات، التواصل المجهول المصدر","قصة موظف استفاد من برنامج المساعدة أبلغ من إحصائية جافة."],
+["وسائل التواصل","الهاتف، البريد الإلكتروني، التواصل المباشر، التقارير، العروض، وسائل التواصل الاجتماعي، الاجتماعات العامة، الفيديو","الأخبار الصعبة (كتسريح موظف) تُبلّغ وجهًا لوجه، لا بالبريد."],
+["التواصل غير اللفظي","التواصل بالعين، لغة الجسد، المسافة (الاقتراب)، الإيماءات","ذراعان متشابكتان وتجنّب النظر قد يعنيان عدم اقتناع رغم قول «تمام»."]],
+sc:"قررت الشركة دمج قسمين. خطة التواصل: يُبلّغ المديرون أولًا، ثم اجتماع عام يشرح «لماذا»، ثم جلسات أسئلة صغيرة، ثم صفحة أسئلة شائعة، ثم استبيان قصير بعد شهر لقياس الفهم.",
+q:[["أي عنصر في عملية التواصل يكشف للمرسِل هل فُهمت رسالته؟",["التعقيب","المصدر","الوسيلة","التشويش"],0,"التعقيب يغلق الدائرة."],
+["أنسب وسيلة لإبلاغ موظف بإنهاء خدمته:",["لقاء مباشر","بريد إلكتروني","رسالة نصية","إعلان في الاجتماع العام"],0,"الرسائل الحساسة تتطلب تواصلًا مباشرًا يحفظ الكرامة ويسمح بالأسئلة."],
+["إعادة صياغة كلام المتحدث للتأكد من الفهم مثال على:",["الإنصات الفعّال","رواية القصص","التواصل غير الرسمي","الاقتراب"],0,"الإنصات الفعال: انتباه، إعادة صياغة، أسئلة توضيحية."]]},
+
+{id:"global",g:"inter",n:"العقلية ذات النظرة العالمية",s:"فهم الثقافات واحترامها، والعمل بفاعلية في بيئة عالمية متنوعة.",
+d:"المعارف والمهارات اللازمة لتقدير وجهات نظر الأطراف المختلفة وخلفياتهم، والتفاعل مع الآخرين في سياق عالمي، ودعم مكان عمل متنوع ثقافيًا وشامل.",
+h:"علماء الثقافة الأربعة «هول، هوفستيد، شاين، ترومبينارس»: هول = السياق، هوفستيد = الأبعاد، شاين = طبقات الثقافة، ترومبينارس = المعضلات.",
+sub:[["العمل في مكان عمل متنوع ثقافيًا","انفتاح واحترام عند العمل مع ثقافات مختلفة.","تجنّب جدولة اجتماع مهم وقت صلاة الجمعة أو في عيد زميل من ثقافة أخرى."],
+["العمل في بيئة عالمية","إدارة متطلبات العمل العالمي لتحقيق أهداف المؤسسة.","دراسة قوانين العمل والسوق في مصر قبل افتتاح فرع هناك."],
+["دعم مكان عمل متنوع وشامل","وضع سياسات وممارسات تدعم التنوع الثقافي وتنفيذها.","ترجمة دليل الموظف إلى الإنجليزية والأوردية للعمالة الوافدة."]],
+c:[["الأعراف والأبعاد الثقافية","نماذج هول، هوفستيد، شاين، ترومبينارس","هول: ثقافة «عالية السياق» (كالعربية) تعتمد على التلميح والعلاقة، و«منخفضة السياق» (كالألمانية) تعتمد على الكلام الصريح. هوفستيد: مسافة السلطة، الفردية/الجماعية، تجنّب عدم اليقين…"],
+["التقريب بين التصورات والاستفادة من الفروق","مجموعات موارد الموظفين، التوجيه العكسي، تدريب الحساسية الثقافية، مجموعات التركيز","التوجيه العكسي: موظف شاب يدرّب مديرًا تنفيذيًا على أدوات الذكاء الاصطناعي."],
+["أفضل ممارسات القوى العاملة العالمية","ترجمة السياسات للغات المحلية، مراعاة المناطق الزمنية في الاجتماعات","تدوير موعد الاجتماع الشهري بين الرياض ولندن وسنغافورة حتى لا يتحمّل فريق واحد التوقيت المزعج دائمًا."]],
+sc:"مدير أمريكي في الرياض يشتكي أن الفريق «لا يقول لا صراحة». الأخصائي يشرح الفرق بين الثقافة عالية السياق ومنخفضته، ويقترح أن يسأل أسئلة مفتوحة، وأن يبني علاقة قبل طلب الالتزام.",
+q:[["الثقافة التي تعتمد على التلميح والعلاقات والسياق أكثر من الكلمات الصريحة يصفها «هول» بأنها:",["عالية السياق","منخفضة السياق","فردية","ذات مسافة سلطة منخفضة"],0,"نموذج هول يفرّق بين السياق العالي والمنخفض."],
+["موظف حديث التخرج يدرّب مسؤولًا كبيرًا على التقنيات الحديثة. هذا:",["التوجيه العكسي","التوجيه التقليدي","التناوب الوظيفي","التدريب على الحساسية"],0,"التوجيه العكسي يعكس اتجاه نقل المعرفة."],
+["«مسافة السلطة» أحد أبعاد نموذج:",["هوفستيد","شاين","كوتر","لوين"],0,"هوفستيد: مسافة السلطة، الفردية/الجماعية، الذكورة/الأنوثة، تجنّب عدم اليقين، التوجه طويل المدى، التساهل."]]},
+
+{id:"acumen",g:"biz",n:"الذكاء التجاري",s:"فهم كيف تربح المؤسسة وتنافس، وترجمة ذلك إلى قرارات موارد بشرية.",
+d:"المعارف والمهارات اللازمة لفهم عمليات المؤسسة ووظائفها وبيئتها الخارجية، وتطبيق أدوات تحليل الأعمال لتوجيه مبادرات الموارد البشرية بما يتوافق مع إستراتيجية المؤسسة.",
+h:"«اعرف السوق، حلّل الأرقام، واءم الإستراتيجية» = الفروع الثلاثة: الوعي التجاري والتنافسي، تحليل الأعمال، المواءمة الإستراتيجية.",
+sub:[["الوعي التجاري والتنافسي","فهم عمليات المؤسسة ومنتجاتها والبيئة التنافسية والاقتصادية والسياسية.","نقص المبرمجين في السوق يعني أن الموارد البشرية تحتاج خطة تدريب داخلية بدل الاعتماد على التوظيف وحده."],
+["تحليل الأعمال","استخدام المقاييس والمبادئ والتقنيات لتلبية احتياجات الأعمال.","حساب العائد على الاستثمار لبرنامج تدريب قبل طلب ميزانيته."],
+["المواءمة الإستراتيجية","مواءمة إستراتيجية الموارد البشرية ومبادراتها مع توجه المؤسسة.","المؤسسة تريد خفض التكاليف 10%، فتعرض الموارد البشرية الأتمتة بدل التوظيف الإضافي."]],
+c:[["مصطلحات الأعمال","الميزة التنافسية، الربح والخسارة، الإيرادات، اتفاقيات مستوى الخدمة (SLA)، التكاليف الثابتة والمتغيرة، صافي الدخل، مؤشرات الأداء الرئيسية (KPIs)","الإيجار تكلفة ثابتة، وعمولات المبيعات تكلفة متغيرة. اتفاقية مستوى الخدمة: «الرد على طلبات الموظفين خلال 48 ساعة»."],
+["تحليل وثائق الأعمال","الخطط الإستراتيجية، العقود، المنح، إجراءات التشغيل القياسية، خطط الأعمال، الهياكل التنظيمية، خطط استمرارية الأعمال","قراءة خطة الأعمال لمعرفة الأقسام التي ستنمو وتحتاج توظيفًا."],
+["عناصر دراسة الجدوى (Business case)","الملخص التنفيذي، المنافع والتكاليف، المواءمة مع الأهداف الإستراتيجية","دراسة جدوى لنظام HRIS: المشكلة، الحل، التكلفة، العائد، المخاطر، الارتباط بالإستراتيجية."],
+["تقنيات ذكاء الأعمال","المعالجة التحليلية، بوابات ذكاء الأعمال، التحليلات التنبؤية، تحليل الاتجاهات، تخطيط السيناريوهات، سجل الأداء المتوازن","سجل الأداء المتوازن يقيس أربعة منظورات: المالي، العملاء، العمليات الداخلية، التعلم والنمو."],
+["التحليل المالي","الميزانية العمومية، الموازنات، قائمة التدفقات النقدية، قائمة الدخل، التكاليف غير المباشرة، العائد على الاستثمار (ROI)، تحليل SWOT","ROI = (العائد − التكلفة) ÷ التكلفة. برنامج كلّف 100 ألف ووفّر 150 ألفًا: العائد 50%."]],
+sc:"طلبت الإدارة خفض ميزانية التدريب. بدل الاعتراض العام، قدّم مدير الموارد البشرية تحليلًا: البرنامج الحالي خفّض الأخطاء التشغيلية بقيمة 400 ألف سنويًا مقابل تكلفة 120 ألفًا، فبقيت الميزانية.",
+q:[["برنامج تكلفته 200 ألف ريال حقق منافع بقيمة 300 ألف ريال. العائد على الاستثمار:",["50%","150%","33%","100%"],0,"(300 − 200) ÷ 200 = 0.5 = 50%."],
+["سجل الأداء المتوازن يتضمن المنظورات التالية ما عدا:",["المنظور القانوني","المالي","العملاء","التعلم والنمو"],0,"المنظورات الأربعة: المالي، العملاء، العمليات الداخلية، التعلم والنمو."],
+["أي مما يلي تكلفة متغيرة؟",["عمولات المبيعات","إيجار المقر","رواتب الإدارة الثابتة","التأمين السنوي على المبنى"],0,"المتغيرة تتغير مع حجم النشاط."]]},
+
+{id:"consult",g:"biz",n:"التشاور",s:"العمل كمستشار داخلي: تشخيص المشكلة، وتصميم الحل، وقيادة التغيير، وخدمة ممتازة.",
+d:"المعارف والمهارات اللازمة للعمل مع أصحاب المصلحة على تقييم تحديات الأعمال، وتحديد فرص تصميم مبادرات التغيير وتنفيذها وتقييمها، وتقديم دعم مستمر لحلول الموارد البشرية التي تلبي احتياجات العملاء المتغيرة.",
+h:"مسار المستشار: «شخّص ← صمّم ← انصح ← غيّر ← اخدم». ونماذج التغيير الأربعة: لوين، ماكينزي 7S، كوتر 8 خطوات، كوبلر-روس.",
+sub:[["تقييم تحديات الأعمال","تحديد التحديات والفرص مع قادة الأعمال.","مدير يشتكي «أحتاج موظفين أكثر»، فيكتشف التحليل أن المشكلة في سوء توزيع المهام."],
+["تصميم حلول الموارد البشرية","تصميم حلول ومبادرات تلبي احتياجات الأعمال.","تصميم برنامج تهيئة لخفض الاستقالات في أول 90 يومًا."],
+["تقديم المشورة بشأن الحلول","دعم القادة في تنفيذ الحلول وتجاوز العقبات.","متابعة مديري الأقسام بعد شهر من تطبيق نظام الأداء الجديد."],
+["إدارة التغيير","قيادة التغيير في الإستراتيجية أو الهيكل أو العمليات ودعمه.","تطبيق نظام رواتب إلكتروني مع تدريب ودعم ورصد للمقاومة."],
+["التميز في تقديم الخدمة","خدمة عالية الجودة لأصحاب المصلحة وثقافة خدمة قوية.","إطلاق بوابة طلبات بتتبع للحالة ومدة رد مستهدفة."]],
+c:[["نماذج إدارة التغيير","نموذج لوين، ماكينزي 7S، كوتر 8 خطوات، منحنى كوبلر-روس","لوين: إذابة (لماذا نتغير) ← تغيير ← تجميد (ترسيخ). كوبلر-روس: إنكار، غضب، مساومة، اكتئاب، قبول."],
+["عمليات إدارة التغيير","دعم القيادة، بيان أسباب التغيير، إشراك الموظفين، تعميم التغيير، إزالة الحواجز","كوتر يبدأ بـ«خلق الإحساس بالإلحاح» ثم «تحالف قيادي» ثم «رؤية» ثم «تواصل» ثم «إزالة العوائق» ثم «مكاسب سريعة» ثم «ترسيخ» ثم «تثبيت في الثقافة»."],
+["عمليات التشاور ونماذجه","الاكتشاف، التحليل والحل، التوصية، التطبيق","مقابلات مع المديرين (اكتشاف) ← تحليل أسباب الغياب (تحليل) ← اقتراح جدول مرن (توصية) ← تجربة في قسم (تطبيق)."],
+["تقنيات التشاور الفعّالة","فهم ثقافة المؤسسة، معرفة حدود خبرتك، توقعات معقولة، تجنّب المبالغة في الوعود","«نستطيع خفض وقت التوظيف 20% خلال 6 أشهر» أفضل من «سنحل المشكلة فورًا»."],
+["التفاعل الناجح مع العملاء","الإنصات، التعاطف، التواصل، المتابعة","الاتصال بالموظف بعد حل مشكلة راتبه للتأكد من رضاه."],
+["تصميم خدمات الموارد البشرية","تتبع المشكلة، خدمة العملاء","نظام تذاكر يتتبع كل طلب من فتحه حتى إغلاقه."]],
+sc:"دمج نظامين ماليين أثار قلق الموظفين. استخدمت الموارد البشرية نموذج كوتر: رسالة إلحاح من الرئيس التنفيذي، ثم فريق تغيير من الأقسام، ثم مكسب سريع (إلغاء نماذج ورقية خلال شهر)، مع رصد مراحل منحنى كوبلر-روس لدى الموظفين.",
+q:[["المراحل الثلاث في نموذج لوين للتغيير:",["إذابة، تغيير، إعادة تجميد","إنكار، غضب، قبول","تشكّل، عصف، أداء","تحليل، تصميم، تقييم"],0,"لوين: Unfreeze, Change, Refreeze."],
+["الخطوة الأولى في نموذج كوتر:",["خلق الإحساس بالإلحاح","تشكيل تحالف قيادي","صياغة الرؤية","تحقيق مكاسب سريعة"],0,"كوتر يبدأ بالإلحاح لكسر الجمود."],
+["مستشار موارد بشرية يَعِد بنتائج كبيرة فورية. هذا يخالف تقنية:",["تجنّب المبالغة في الوعود","الاكتشاف","تتبع المشكلة","التعاطف"],0,"وضع توقعات معقولة من أسس التشاور الفعّال."]]},
+
+{id:"analytic",g:"biz",n:"القدرة التحليلية",s:"جمع البيانات وتحليلها وتفسيرها، ثم اتخاذ القرار بناءً على الأدلة لا الانطباع.",
+d:"المعارف والمهارات اللازمة لجمع البيانات النوعية والكمية وتحليلها، وتفسير النتائج التي تقيّم مبادرات الموارد البشرية، والاسترشاد بها في القرارات والتوصيات.",
+h:"دورة «آمن ← اجمع ← حلّل ← قرّر» = خبير البيانات، جمع البيانات، تحليل البيانات، القرار المستند إلى الأدلة.",
+sub:[["خبير البيانات","إدراك قيمة البيانات والدعوة لاستخدامها.","تشجيع المديرين على متابعة لوحة مؤشرات الدوران الشهرية."],
+["جمع البيانات","تحديد البيانات المفيدة وجمعها لدعم القرارات.","إضافة سؤال في مقابلة الخروج: «ما الذي كان سيبقيك؟»."],
+["تحليل البيانات","تحليل البيانات لتقييم المبادرات وتحديات الأعمال.","مقارنة الاستقالات قبل برنامج الإرشاد وبعده."],
+["القرار المستند إلى الأدلة","استخدام نتائج التحليل لاختيار أفضل مسار.","البيانات تُظهر أن 60% من الاستقالات بسبب المدير المباشر، فتُوجّه الميزانية لتدريب المشرفين."]],
+c:[["عمليات الاستبيان والتقييم","التطوير، الإدارة، التحقق من الصحة","تجربة الاستبيان على 20 موظفًا قبل تعميمه لاكتشاف الأسئلة الغامضة."],
+["مصادر البيانات","المقابلات، مجموعات التركيز، استبيانات الموظفين والعملاء، بيانات التسويق، التقارير التحليلية","بيانات كمية من الاستبيان + نوعية من مجموعات التركيز تعطي الصورة كاملة."],
+["تقنيات تحليل البيانات","تنقية البيانات، التنقيب، التصوير المرئي، البيانات الضخمة، التحليل الإحصائي، التحليل التنبؤي","التحليل التنبؤي: نموذج يتوقع الموظفين الأكثر عرضة للاستقالة خلال 6 أشهر."],
+["الإحصاء والقياس","الإحصاءات الوصفية، الارتباط، الموثوقية، الصحة (الصدق)","الموثوقية = ثبات النتائج. الصدق = قياس ما يُراد قياسه. ميزان يعطي الوزن الخاطئ نفسه كل مرة: موثوق لكنه غير صادق. والارتباط لا يعني السببية."],
+["تفسير المخططات","المخطط الشريطي، الخطي، التشتت، المدرج التكراري","الخطي للاتجاه عبر الزمن، والشريطي للمقارنة بين فئات، والتشتت للعلاقة بين متغيرين، والمدرج التكراري لتوزيع القيم."],
+["البيانات لدعم دراسات الجدوى","التفسير، التصوير المرئي، التمثيل البياني، رواية القصص","«كل استقالة تكلّفنا نحو 30 ألف ريال، وخسرنا 40 موظفًا» قصة بالأرقام تقنع الإدارة."]],
+sc:"ارتفعت الاستقالات في مركز الاتصال. جمع الأخصائي بيانات الدوران (كمي) وأجرى مجموعات تركيز (نوعي)، فوجد ارتباطًا قويًا بين الاستقالة والعمل الليلي. التوصية: تدوير المناوبات، ثم قياس الأثر بعد 3 أشهر.",
+q:[["اختبار يعطي النتيجة نفسها عند تكراره لكنه لا يقيس المهارة المطلوبة فعلًا هو:",["موثوق وغير صادق","صادق وغير موثوق","صادق وموثوق","لا هذا ولا ذاك"],0,"الثبات (الموثوقية) لا يضمن الصدق."],
+["لعرض العلاقة بين سنوات الخبرة والراتب نستخدم:",["مخطط التشتت","المخطط الدائري","المدرج التكراري","الخطي الزمني"],0,"التشتت يُظهر العلاقة بين متغيرين رقميين."],
+["وجود ارتباط قوي بين التدريب والأداء يعني:",["أنهما يتغيران معًا، ولا يثبت أن أحدهما سبب الآخر","أن التدريب سبب الأداء حتمًا","أن البيانات خاطئة","أن العينة صغيرة"],0,"الارتباط ليس سببية."]]},
+
+{id:"hrstrat",g:"ppl",n:"إستراتيجية الموارد البشرية",s:"وضع توجه إستراتيجي للموارد البشرية وتنفيذه وتقييمه بما يحقق قيمة لأصحاب المصلحة.",
+d:"الأنشطة اللازمة لوضع التوجه الإستراتيجي المطلوب لنجاح المؤسسة، وتنفيذه وإدارته وتقييمه، وتحقيق قيمة لأصحاب المصلحة.",
+h:"PESTLE للخارج الكبير، وSWOT للداخل والخارج معًا. ومراحل المشروع: «بدء، تخطيط، إطلاق، رصد، إنهاء».",
+sub:[],
+c:[["نُهج إدارة المشاريع","التقليدية، لين سيكس سيغما، الرشيقة (Agile)، السلسلة الحرجة، التفكير التصميمي، كايزن","Agile: إطلاق نظام التوظيف على مراحل قصيرة (Sprints) مع تعديل مستمر. كايزن: تحسينات صغيرة مستمرة. لين سيكس سيغما: تقليل الهدر والأخطاء."],
+["مراحل إدارة المشاريع","البدء، التخطيط والتصميم، الإطلاق، الرصد والمراقبة، الإنهاء","مشروع نظام الأداء: موافقة الإدارة (بدء) ← جدول وميزانية (تخطيط) ← تطبيق (إطلاق) ← متابعة (رصد) ← تقرير ختامي (إنهاء)."],
+["أدوات التخطيط والمراقبة","تحليل المسار الحرج، مخططات جانت، تحليل التباين، رصد النتائج","المسار الحرج = أطول سلسلة مهام مترابطة، وأي تأخير فيها يؤخر المشروع كله. جانت = جدول زمني بأشرطة."],
+["قيادة المشروع وحوكمته","أدوار الفريق، إدارة الفريق، هيكل تقسيم العمل (WBS)","تقسيم مشروع «التهيئة» إلى: محتوى، منصة، تدريب المشرفين، قياس."],
+["التفكير النظامي","الأجزاء المترابطة، نظرية النظم، الاعتماد المتبادل، التعقيبات، تمايز الوحدات","رفع الرواتب في قسم واحد قد يرفع الاستقالات في قسم آخر يشعر بالظلم."],
+["أطر التحليل الإستراتيجي","PESTLE، SWOT، تحليل الصناعة، تخطيط السيناريوهات، مصفوفة النمو والحصة، إستراتيجية المحيط الأزرق","PESTLE: سياسي، اقتصادي، اجتماعي، تقني، قانوني، بيئي. مثال قانوني: نسب التوطين المطلوبة. المحيط الأزرق: سوق جديد بلا منافسة."],
+["عملية التخطيط الإستراتيجي","الصياغة، تحديد الأهداف، التنفيذ، التقييم","هدف: «رفع نسبة شغل الوظائف القيادية داخليًا إلى 60% بحلول 2028»."]],
+sc:"تخطط الشركة للتوسع في الإمارات. الموارد البشرية تجري تحليل PESTLE (قوانين العمل، تكلفة المعيشة)، وSWOT لقدراتها الداخلية، ثم تضع خطة مواهب بمخطط جانت ومسار حرج يبدأ من التأشيرات.",
+q:[["الحرف L في PESTLE يرمز إلى:",["القانوني","العمالة","القيادة","اللوجستي"],0,"سياسي، اقتصادي، اجتماعي، تقني، قانوني (Legal)، بيئي."],
+["أطول سلسلة مهام مترابطة تحدد أقل مدة للمشروع:",["المسار الحرج","مخطط جانت","تحليل التباين","هيكل تقسيم العمل"],0,"أي تأخير في المسار الحرج يؤخر المشروع كله."],
+["نهج يعتمد على تحسينات صغيرة مستمرة:",["كايزن","السلسلة الحرجة","المحيط الأزرق","الشلال التقليدي"],0,"كايزن كلمة يابانية تعني التحسين المستمر."]]},
+
+{id:"ta",g:"ppl",n:"استقطاب المواهب",s:"تحديد المواهب التي تحتاجها المؤسسة وجذبها واختيارها وتهيئتها.",
+d:"الأنشطة المرتبطة بتحديد القوى العاملة التي تلبي احتياجات المؤسسة، واستقطابها، وبنائها.",
+h:"رحلة المرشح: «علامة ← تحليل ← مصادر ← اختيار ← عرض ← تهيئة ← قياس».",
+sub:[],
+c:[["القيمة المقدمة للموظف (EVP) والعلامة التجارية لصاحب العمل","الثقافة، فرص النمو، الغرض، تنوّع المهام","«عندنا تتعلم من مشاريع حقيقية منذ الأسبوع الأول»: رسالة EVP واضحة."],
+["تحليل الوظيفة","متطلبات الوظيفة ومؤهلاتها، قائمة المهام، أسلوب المواقف الحرجة، استبيان تحليل الوظائف (PAQ)","أسلوب المواقف الحرجة: جمع أمثلة لسلوك ممتاز وسلوك سيئ في الوظيفة لتحديد ما يصنع الفرق."],
+["مصادر التوظيف","إعلانات الوظائف، معارض التوظيف، وسائل التواصل، الجامعات، قوائم المواهب، الإعلان الداخلي، إحالات الموظفين","إحالات الموظفين عادةً أسرع وأقل تكلفة، لكن الاعتماد الكامل عليها قد يقلل التنوع."],
+["طرق تقييم الاختيار","اختبارات القدرات، المعرفة بالوظيفة، الشخصية، مراكز التقييم، المقابلات الفردية أو مقابلات اللجان","مركز التقييم: تمارين محاكاة (مثل صندوق البريد ولعب الأدوار) يقيّمها عدة مقيّمين."],
+["فئات التوظيف","دوام كامل، دوام جزئي، تعاقد، مؤقت، متدرب","موظفون مؤقتون لموسم رمضان في قطاع التجزئة."],
+["عروض العمل المشروطة","التحري عن الخلفية، التحقق الائتماني، التقييم الطبي أو النفسي","«العرض مشروط بنجاح الفحص الطبي والتحقق من الشهادات»."],
+["التفاوض على العرض","الراتب، بدل الانتقال، العمل عن بُعد، تقاسم العمل","مرشح يرفض الراتب، فيُعرض عليه بدل انتقال ويومان عمل عن بُعد."],
+["تهيئة الموظفين الجدد (Onboarding)","التوجيه، نظام الرفيق (Buddy)، التخصيص","تعيين «رفيق» من الفريق يرافق الموظف الجديد أول شهر."],
+["مقاييس الاستقطاب","التكلفة لكل تعيين، الوقت المستغرق لشغل الوظيفة، نسب العائد (متقدمون: مقابلات: عروض)","التكلفة لكل تعيين = إجمالي تكاليف التوظيف ÷ عدد التعيينات: 200 ألف ÷ 20 = 10 آلاف ريال."],
+["تقنيات الاستقطاب","نظام تتبع المتقدمين (ATS)، روبوتات المحادثة، فرز السير بالذكاء الاصطناعي، التواصل الاجتماعي للمواهب الخاملة","المواهب «الخاملة»: موظفون لا يبحثون عن عمل لكن يمكن جذبهم عبر لينكدإن."],
+["تجربة المرشح","تبسيط التقديم، جولات مقابلات محدودة، احترام وقت المرشح، تواصل متكرر","إبلاغ المرشحين المرفوضين برسالة لائقة يحمي سمعة الشركة."]],
+sc:"وظيفة «محلل بيانات» شاغرة منذ 90 يومًا. التحليل: 300 متقدم، 10 مقابلات، عرض واحد رُفض. الحل: مراجعة الراتب مقابل السوق، وتقليص المقابلات من 5 جولات إلى 3، وإضافة تحدٍّ عملي قصير.",
+q:[["إجمالي تكاليف التوظيف 150 ألف ريال لـ 30 تعيينًا. التكلفة لكل تعيين:",["5,000 ريال","4,500 ريال","30,000 ريال","50,000 ريال"],0,"150,000 ÷ 30 = 5,000."],
+["أسلوب تحليل الوظيفة الذي يجمع أمثلة لسلوكيات ممتازة وضعيفة:",["أسلوب المواقف الحرجة","قائمة المهام","استبيان PAQ","مركز التقييم"],0,"Critical Incident Technique."],
+["تعيين زميل يرافق الموظف الجديد ويجيب أسئلته اليومية يُسمّى:",["نظام الرفيق","التوجيه العكسي","التناوب الوظيفي","مركز التقييم"],0,"Buddy system جزء من التهيئة."]]},
+
+{id:"engage",g:"ppl",n:"مشاركة الموظفين واستبقاؤهم",s:"الحفاظ على المواهب، وتقوية علاقتها بالمؤسسة، وإدارة الأداء بفاعلية.",
+d:"الأنشطة الرامية إلى الاحتفاظ بالمواهب، وتعزيز العلاقة بين الموظف والمؤسسة، وبناء قوى عاملة نشطة ومزدهرة، ووضع إستراتيجيات فعالة لتحقيق توقعات الأداء.",
+h:"الإثراء = «عمق» (مسؤولية أكبر)، التوسع = «عرض» (مهام أكثر بالمستوى نفسه)، التناوب = «تنقل» بين وظائف.",
+sub:[],
+c:[["الثقافة الإيجابية","إستراتيجيات التعلم والتواصل، بناء القيم، تجربة الموظف المخصصة","ترسيخ قيمة «الشفافية» بنشر نتائج الربع للجميع."],
+["أثر الثقافة على النتائج","أداء المؤسسة، التعلم المؤسسي، الابتكار، تحمّل المخاطر","ثقافة تعاقب الخطأ تقتل الابتكار."],
+["برامج المرونة","العمل عن بُعد، الجداول البديلة، تقاسم العمل","أسبوع عمل مضغوط: 4 أيام × 10 ساعات."],
+["تقييم المشاركة والرضا","مجموعات التركيز، مقابلات البقاء، الاستبيانات","مقابلة البقاء تُجرى مع موظف حالي: «ما الذي يبقيك؟ وما الذي قد يدفعك للمغادرة؟» قبل فوات الأوان، بخلاف مقابلة الخروج."],
+["المواقف تجاه العمل","المشاركة، الرضا، الالتزام، الانخراط","الرضا = «أنا مرتاح». المشاركة = «أبذل جهدًا إضافيًا بحماس»."],
+["تصميم الوظائف","الإثراء الوظيفي، التوسع الوظيفي، التناوب الوظيفي، تبسيط العمل","إثراء: محاسب يتولى إعداد الميزانية كاملة واعتمادها. توسع: يضيف مهمة الفوترة إلى عمله."],
+["دورة حياة الموظف","الاستقطاب، الاندماج، التطوير، المغادرة","لكل مرحلة نقطة قياس: رضا التهيئة، ثم المشاركة، ثم أسباب الخروج."],
+["الاستبقاء وأفضل ممارساته","المعاينة الواقعية للوظيفة، آليات المقترحات، تحليل أسباب الدوران، التحليل التنبؤي للتناقص، التهيئة المخصصة","المعاينة الواقعية: إخبار مرشح مركز الاتصال بصراحة عن ضغط المكالمات والمناوبات قبل قبوله."],
+["إدارة الأداء","لوحة الأداء، المعايرة، تدريب المستخدمين، تسجيل الأهداف","المعايرة (Calibration): اجتماع المديرين لتوحيد معايير التقييم حتى لا يكون مدير متساهلًا وآخر قاسيًا."],
+["التقييم الفعّال للأداء","تحديد الأهداف، الملاحظات المتكررة","محادثات شهرية قصيرة أفضل من تقييم سنوي مفاجئ."],
+["مقاييس الاستبقاء والدوران","جودة التعيين، معدل الدوران الطوعي، الدوران حسب الموقع أو المستوى، معدل الشواغر","معدل الدوران = عدد المغادرين ÷ متوسط عدد الموظفين × 100: 12 ÷ 150 = 8%."],
+["أنواع الثقافات","الاستبدادية، الميكانيكية، التشاركية، ثقافة التعلم، ثقافة الأداء العالي","الثقافة التشاركية تُشرك الموظفين في القرار."],
+["نُهج التقدير","مكافآت الأداء أو الخدمة، المكافآت الفورية، نظام النقاط، التقدير بين الأقران، المكافآت المخصصة","منصة يمنح فيها الزملاء نقاط شكر لبعضهم تُستبدل بهدايا."],
+["رفاه الموظفين","الصحة النفسية، الرفاه المالي، إدارة الضغوط، التكامل بين العمل والحياة","ورش التخطيط المالي للموظفين الجدد."]],
+sc:"نتائج استبيان المشاركة أظهرت ضعفًا في «التقدير» بقسم العمليات. الخطة: إعلان النتائج بشفافية، ومجموعة تركيز لفهم السبب، ثم إطلاق تقدير بين الأقران، وإعادة القياس بعد 6 أشهر.",
+q:[["إضافة مسؤوليات تخطيط واتخاذ قرار إلى وظيفة الموظف تُسمّى:",["الإثراء الوظيفي","التوسع الوظيفي","التناوب الوظيفي","تبسيط العمل"],0,"الإثراء رأسي (عمق وسلطة)، والتوسع أفقي (مهام أكثر)."],
+["غادر 18 موظفًا ومتوسط عدد الموظفين 200. معدل الدوران:",["9%","18%","11%","3.6%"],0,"18 ÷ 200 × 100 = 9%."],
+["اجتماع المديرين لتوحيد معايير تقييم الأداء:",["المعايرة","مقابلة البقاء","المعاينة الواقعية","تحليل التناقص"],0,"Calibration يقلل تحيّز التساهل والقسوة."]]},
+
+{id:"ld",g:"ppl",n:"التعلم والتطور",s:"تنمية معارف القوى العاملة وقدراتها لتلبية احتياجات العمل الحالية والمستقبلية.",
+d:"أنشطة تعزز المعارف والمهارات والقدرات والكفاءات لدى القوى العاملة لتلبية احتياجات المؤسسة الحالية والمستقبلية.",
+h:"ADDIE = «حلّل، صمّم، طوّر، نفّذ، قيّم». و70-20-10 = 70% تجربة عملية، 20% من الآخرين، 10% تدريب رسمي.",
+sub:[],
+c:[["تحليل الاحتياجات","أنواعه: الفرد، المؤسسة، التدريب (المهمة)، التكلفة والمنفعة. تقنياته: الاستبيانات، الملاحظة، المقابلات","تحليل المؤسسة: أين نحتاج المهارات؟ تحليل المهمة: ماذا تتطلب الوظيفة؟ تحليل الفرد: من يحتاج التدريب؟"],
+["تصميم برامج التعلم","ADDIE، نموذج التقريب المتتالي (SAM)، تخطيط الإجراءات (Action Mapping)، تصنيف بلوم","SAM: نماذج أولية سريعة ومتكررة بدل تصميم كامل مسبق. بلوم: تذكّر ← فهم ← تطبيق ← تحليل ← تقييم ← ابتكار."],
+["نظريات تعليم الكبار","التعلم في كل مكان، الأساليب البصرية والسمعية والحركية، نموذج 70-20-10","الكبار يتعلمون أفضل حين يرتبط التعلم بمشكلة حقيقية في عملهم."],
+["أساليب التعلم","التعلم الإلكتروني، في الوقت المناسب، المصغّر، المدمج، الذاتي، التجريبي، تدريب الأقران، الندوات، التلعيب، الإنفوجرافيك، البودكاست، التناوب","التعلم المصغّر: فيديو 3 دقائق عن «كيف تعتمد إجازة في النظام» عند الحاجة."],
+["تقييمات التطور","تقييم 360 درجة، المحاكاة، تقييم القدرات العالية، الشخصية، المهارات، الكفاءة","تقييم 360: آراء المدير والزملاء والمرؤوسين وأحيانًا العملاء."],
+["تحديد الأهداف","خطط التطوير الفردية (IDP)، أهداف SMART","SMART: «إنهاء شهادة SHRM-CP قبل يونيو» محدد وقابل للقياس ومحدد بزمن."],
+["التطوير الوظيفي","رسم المسار الوظيفي، تخطيط الحياة المهنية، التوجيه، التدريب متعدد التخصصات، التدريب أثناء العمل، التوسع الوظيفي","مسار وظيفي: أخصائي ← أخصائي أول ← شريك أعمال موارد بشرية."],
+["تبادل المعرفة","خرائط المعرفة، منتديات المعرفة","خريطة معرفة توضح من الخبير في كل نظام داخل الشركة."],
+["تطوير القيادة","برامج الموظفين ذوي الإمكانات العالية، مهام تنمية القيادة","تكليف موظف واعد بقيادة مشروع افتتاح فرع جديد."],
+["التدريب والتوجيه","التوجيه الرسمي وغير الرسمي، التدريب التنفيذي (Coaching)، عقلية النمو","Coaching: جلسات مركزة على هدف أداء محدد. Mentoring: علاقة أطول لتطوير المسيرة."],
+["تقنيات التعلم","نظام إدارة التعلم (LMS)، الذكاء الاصطناعي، الواقع الافتراضي، روبوتات المحادثة","تدريب السلامة بالواقع الافتراضي لعمال المصانع."]],
+sc:"شكاوى العملاء من فرع ما زادت. تحليل الاحتياجات أظهر ضعفًا في مهارة التعامل مع الاعتراضات. التصميم وفق ADDIE: لعب أدوار + تعلم مصغّر + متابعة من المشرف، ثم تقييم انخفاض الشكاوى بعد شهرين.",
+q:[["الحرف الأخير في ADDIE يرمز إلى:",["التقييم (Evaluation)","التنفيذ","التعليم","التجربة"],0,"تحليل، تصميم، تطوير، تنفيذ، تقييم."],
+["حسب نموذج 70-20-10، النسبة الأكبر من التعلم تأتي من:",["الخبرة العملية والمهام","الدورات الرسمية","الكتب","المؤتمرات"],0,"70% خبرة، 20% تعلم من الآخرين، 10% تدريب رسمي."],
+["تقييم يجمع آراء المدير والزملاء والمرؤوسين:",["تقييم 360 درجة","مركز التقييم","المحاكاة","اختبار الشخصية"],0,"360 يعطي صورة من كل الاتجاهات."]]},
+
+{id:"rewards",g:"ppl",n:"إجمالي المكافآت",s:"تصميم الأجور والمزايا لجذب الموظفين واستبقائهم بعدل وتنافسية.",
+d:"تصميم وتنفيذ أنظمة الأجور وحزم المزايا المستخدمة لاستقطاب الموظفين واستبقائهم.",
+h:"Lead = فوق السوق، Lag = تحت السوق، Match = مثل السوق. ونسبة المقارنة Compa-ratio = الراتب ÷ منتصف النطاق.",
+sub:[],
+c:[["جمع بيانات السوق","استبيانات الأجور، اتجاهات سوق العمل","شراء تقرير رواتب لقطاع التقنية في الرياض."],
+["تحليل الأجور","القيمة المماثلة، المقارنة المرجعية، المواءمة الداخلية، القدرة التنافسية الخارجية","المواءمة الداخلية: هل راتب المشرف أعلى بشكل منطقي من مرؤوسيه؟ التنافسية الخارجية: هل نحن قريبون من السوق؟"],
+["فلسفات الأجور","Lead فوق السوق، Lag تحت السوق، Match مساوٍ للسوق، Lead-Lag مزيج","شركة ناشئة تدفع Lag في الراتب لكنها تعوّض بخيارات أسهم."],
+["خطط الأجور والفئات الخاصة","الراتب، تسوية غلاء المعيشة، زيادة الاستحقاق، المكافآت؛ فئات: عمالة منزلية، عمال عالميون، وافدون، تنفيذيون، مبيعات، مناوبات، دوام جزئي","موظفو المبيعات: راتب أساسي + عمولة."],
+["الإجازات","مدفوعة وغير مدفوعة، مفتوحة، رسمية، مرضية، والدية، وفاة، هيئة محلفين، تطوع","إجازة تطوع يوم سنويًا للعمل المجتمعي."],
+["التقاعد","خطط المعاشات، خطط الادخار","خطة ادخار تساهم فيها الشركة بنسبة مماثلة لمساهمة الموظف."],
+["مزايا أخرى","التأمين ضد العجز، برامج مساعدة الموظفين (EAP)، المرونة، الرفاه، شراء الأسهم، شراكات الإسكان، التوظيف الخارجي (Outplacement)","EAP: استشارات نفسية وقانونية سرية مجانية للموظف."],
+["تعويضات أخرى","المؤجلة، المباشرة وغير المباشرة، خيارات الأسهم، المساعدة في الرسوم الدراسية","المباشرة: الراتب والمكافأة. غير المباشرة: التأمين والإجازات."],
+["ممارسات الأجور","الزيادات، الأجر الأساسي، المستويات، النطاقات، الأجر المتغير، الإنصاف في الأجور، الشفافية","نطاق الأجر: حد أدنى 8,000، منتصف 10,000، أعلى 12,000."],
+["المحاسبة وكشوف الرواتب","التعويضات المباشرة وغير المباشرة، كشف إجمالي التعويضات","كشف سنوي يُظهر للموظف أن قيمة حزمته الكاملة 180 ألف وليس الراتب فقط."],
+["مقاييس المكافآت","معدلات المشاركة في المزايا، نسبة المقارنة (Compa-ratio)","راتب 9,000 ÷ منتصف النطاق 10,000 = 0.90، أي أقل من السوق بـ 10%."]],
+sc:"موظفون قدامى يتقاضون أقل من موظفين جدد في الوظيفة نفسها (ضغط الأجور). التحليل بنسبة المقارنة أظهر أن القدامى عند 0.85. الحل: ميزانية تصحيح على سنتين ومراجعة سنوية للنطاقات.",
+q:[["راتب موظف 11,000 ومنتصف النطاق 10,000. نسبة المقارنة:",["1.10","0.91","1.00","0.10"],0,"11,000 ÷ 10,000 = 1.10، أي فوق المنتصف بـ 10%."],
+["فلسفة الأجور التي تدفع أعلى من السوق لجذب أفضل المواهب:",["Lead","Lag","Match","Lead-Lag"],0,"Lead تتقدم على السوق."],
+["أي مما يلي تعويض غير مباشر؟",["التأمين الطبي","الراتب الأساسي","العمولة","مكافأة الأداء"],0,"غير المباشر: المزايا مثل التأمين والإجازات."]]},
+
+{id:"hrstruct",g:"org",n:"هيكل إدارة الموارد البشرية",s:"كيف تُنظَّم إدارة الموارد البشرية وأدوارها لتقديم خدماتها بكفاءة.",
+d:"الأشخاص والعمليات والأنشطة المرتبطة بتقديم خدمات الموارد البشرية التي تدعم فعالية المؤسسة.",
+h:"النموذج ثلاثي الأرجل: مركز التميز (الخبراء) + الخدمات المشتركة (المعاملات) + شركاء الأعمال (القرب من الأقسام).",
+sub:[],
+c:[["نماذج تقديم الخدمة","مركزية، لا مركزية، عالمية","مركزية: قرارات الموارد البشرية من المقر. لا مركزية: كل فرع لديه فريقه وصلاحياته."],
+["النماذج الهيكلية","مركز التميز، الخدمات المشتركة، شركاء الأعمال، المصفوفة","مركز التميز في المكافآت يصمم السياسة، والخدمات المشتركة تنفذ الرواتب، وشريك الأعمال يشرحها لمدير القسم."],
+["عناصر إدارة الموارد البشرية","التوظيف، إدارة المواهب، المزايا، التعويضات","—"],
+["الأدوار","العام (Generalist)، المتخصص، شريك الأعمال (HRBP)","العام يتعامل مع كل شيء في شركة صغيرة، والمتخصص خبير مجال واحد كالرواتب."],
+["الاستعانة بمصادر خارجية","التوظيف، إدارة المزايا، الرواتب، الشؤون القانونية، العقود، التحريات","إسناد الرواتب لمزوّد خارجي لتقليل الأخطاء والتكلفة."],
+["مقاييس إدارة الموارد البشرية","نسبة موظفي الموارد البشرية إلى الموظفين، رضا العملاء، مؤشرات الأداء، سجل الأداء المتوازن","5 موظفين موارد بشرية لـ 500 موظف = 1:100."]],
+sc:"شركة نمت من 200 إلى 2,000 موظف في 4 مدن. انتقلت من فريق عام واحد إلى نموذج ثلاثي: مركز خدمات مشتركة للمعاملات، وخبراء للمكافآت والتعلم، وشريك أعمال لكل قطاع.",
+q:[["الوحدة التي تضم خبراء مجال محدد يصممون السياسات والبرامج:",["مركز التميز","الخدمات المشتركة","شريك الأعمال","الإدارة اللامركزية"],0,"Center of Excellence = الخبرة المتخصصة."],
+["موظف موارد بشرية يعمل قريبًا من قسم المبيعات ويربط حلول الموارد البشرية بأهدافه:",["شريك أعمال الموارد البشرية","أخصائي رواتب","مركز تميز","موظف خدمات مشتركة"],0,"HRBP يربط الموارد البشرية بالأعمال."],
+["4 موظفين موارد بشرية لـ 600 موظف. النسبة:",["1:150","1:600","1:4","1:240"],0,"600 ÷ 4 = 150."]]},
+
+{id:"od",g:"org",n:"فعالية المؤسسة وتطورها",s:"تصميم هيكل المؤسسة وقياس فعاليتها وقيادة التغيير لتحسينها.",
+d:"ترتبط بالهيكل العام للمؤسسة وأدائها، وتشمل قياس فعالية ونمو الموظفين والعمليات على المدى القصير والطويل، وتنفيذ مبادرات التغيير اللازمة.",
+h:"مراحل تاكمان للفرق: «تشكّل، عصف، توافق، إنجاز» (Forming, Storming, Norming, Performing).",
+sub:[],
+c:[["ديناميات الجماعة","العلاقات داخل الجماعات وبينها، التشكّل، الهوية، التماسك، البنية، التأثير على السلوك، الصراع، مراحل تطور الجماعة","فريق جديد: أدب وحذر (تشكّل) ← خلاف على الأدوار (عصف) ← اتفاق على قواعد (توافق) ← إنتاجية عالية (إنجاز)."],
+["هياكل التصميم التنظيمي","الهياكل المرتكزة على العملاء، الوظيفية، الجغرافية، المصفوفية، البرنامجية","المصفوفية: مهندس يتبع مدير الهندسة (وظيفيًا) ومدير المشروع (مشروعيًا) معًا، وتحديها ازدواج الرؤساء."],
+["التحليل التنظيمي","تحليل الأداء، نموذج ماكينزي 7S","7S: الإستراتيجية، الهيكل، الأنظمة، القيم المشتركة، الأسلوب، الموظفون، المهارات. تغيير أحدها يؤثر على البقية."]],
+sc:"فريق مشروع رقمي جديد يتشاجر أعضاؤه باستمرار بعد أسبوعين. الأخصائي يوضح للقائد أنهم في مرحلة «العصف» الطبيعية، ويقترح ورشة لتوضيح الأدوار وقواعد الفريق لتسريع الانتقال إلى «التوافق».",
+q:[["المرحلة التي تظهر فيها الخلافات على الأدوار في فريق جديد:",["العصف (Storming)","التشكّل","التوافق","الإنجاز"],0,"العصف مرحلة صراع طبيعية قبل الاستقرار."],
+["موظف يتبع مديرين في وقت واحد (وظيفي ومشروع). هذا الهيكل:",["المصفوفي","الوظيفي","الجغرافي","البرنامجي"],0,"المصفوفة تجمع بعدين للتبعية."],
+["أي مما يلي ليس من عناصر نموذج ماكينزي 7S؟",["المبيعات","الهيكل","القيم المشتركة","المهارات"],0,"العناصر: Strategy, Structure, Systems, Shared values, Style, Staff, Skills."]]},
+
+{id:"wfm",g:"org",n:"إدارة القوى العاملة",s:"التأكد من وجود المواهب المناسبة في الوقت المناسب وسد فجوات الكفاءات.",
+d:"ممارسات ومبادرات الموارد البشرية التي تمكّن المؤسسة من تلبية احتياجاتها من المواهب وسد الثغرات الحرجة في الكفاءات.",
+h:"الـ 4B: Build (ابنِ بالتدريب)، Buy (اشترِ بالتوظيف)، Borrow (استعر بالتعاقد)، Bridge (جسّر بالنقل الداخلي أو الإبقاء المؤقت).",
+sub:[],
+c:[["تخطيط القوى العاملة","التنبؤ، إستراتيجيات Build/Buy/Borrow/Bridge، التناقص، الفجوة والحل، العرض والطلب، تحسين المهارات وإعادة التأهيل، إعادة تصميم الوظائف، الأتمتة، ذوو الإمكانات العالية","نحتاج 10 محللي بيانات: نؤهل 4 داخليًا (Build)، ونوظف 3 (Buy)، ونتعاقد مع 3 مستشارين مؤقتًا (Borrow)."],
+["إدارة المعرفة ونقلها","المقارنة المعيارية، القيادة الفكرية","مهندس سيتقاعد يوثّق خبرته في جلسات مسجلة قبل مغادرته."],
+["تحليل الفجوات","سجلات الموارد البشرية، المقابلات، مجموعات التركيز، الاستبيانات، مقابلات الخروج، تقييم المهارات الرقمية","تقييم المهارات الرقمية يُظهر أن 40% من الموظفين يحتاجون تدريبًا على أدوات السحابة."],
+["التوظيف غير التقليدي","العمالة المؤقتة، العمل عن بُعد، الموسمية، المتعاقدة، المتدربون","عمال موسميون لموسم الحج."],
+["تخطيط التعاقب الوظيفي","التوجيه، التدريب متعدد التخصصات، شبكة الخانات التسع (9-Box)","9-Box: محور للأداء ومحور للإمكانات. الأداء عالٍ والإمكانات عالية = «نجم» مرشح للخلافة."],
+["إعادة الهيكلة وتخفيض العمالة","الاندماج والاستحواذ، تخفيض قوة العمل، التسريح، الإجازات الإجبارية المؤقتة","الإجازة الإجبارية المؤقتة (Furlough) بديل عن التسريح الدائم في أزمة مؤقتة."]],
+sc:"خمسة مديرين سيتقاعدون خلال سنتين. الموارد البشرية تضع خطة تعاقب: تقييم المرشحين بشبكة 9-Box، وتوجيه وتدريب متعدد التخصصات للمرشحين، ثم توثيق المعرفة الحرجة.",
+q:[["الاستعانة بمستشارين مؤقتين لسد فجوة مهارية هي إستراتيجية:",["Borrow","Build","Buy","Bridge"],0,"الاستعارة = موارد خارجية مؤقتة."],
+["شبكة الخانات التسع تقيس:",["الأداء والإمكانات","الراتب والأقدمية","الرضا والمشاركة","التكلفة والعائد"],0,"9-Box أداة لتخطيط التعاقب."],
+["تدريب الموظفين الحاليين على مهارات جديدة لشغل الوظائف المطلوبة:",["Build","Buy","Borrow","Furlough"],0,"البناء = تطوير الداخل."]]},
+
+{id:"er",g:"org",n:"علاقات الموظفين والعمل",s:"إدارة التفاعل بين المؤسسة وموظفيها حول شروط العمل بعدل وامتثال.",
+d:"أي تفاعلات بين المؤسسة وموظفيها تتعلق بشروط العمل وأحكامه.",
+h:"سلّم التأديب التدريجي: «إرشاد ← إنذار شفهي ← إنذار كتابي/خطة تحسين ← خفض الدرجة ← إنهاء الخدمة».",
+sub:[],
+c:[["معايير منظمة العمل الدولية","حقوق العمال، الأجر المعيشي والأجر العادل، يوم العمل القياسي، ممارسات العمل غير العادلة","الأجر المعيشي: ما يكفي لتغطية الاحتياجات الأساسية فعلًا، وقد يتجاوز الحد الأدنى القانوني."],
+["برامج الامتثال والأخلاقيات","التصميم، التنفيذ، المنشورات المطلوبة، مقاييس الأداء","نشر الإشعارات القانونية المطلوبة في مكان واضح."],
+["التسوية البديلة للمنازعات (ADR)","الوساطة، التحكيم","الوسيط يساعد الطرفين على الاتفاق دون أن يفرض قرارًا، أما المحكّم فيُصدر قرارًا ملزمًا عادةً."],
+["منع الانتقام","سياسة الباب المفتوح، التواصل المفتوح، عدم الانتقام، حماية المبلّغين، التوثيق","موظف أبلغ عن تحرش ثم نُقل فجأة لوظيفة أسوأ: هذا انتقام يجب منعه."],
+["التحقيقات في مكان العمل","الاتساق، خطة المقابلات، التقرير الموجز","المقابلات بالترتيب: المشتكي ← الشهود ← المشتكى عليه، ثم تقرير بالوقائع والنتيجة."],
+["التأديب التدريجي","الإرشاد، خطة تحسين الأداء، الإجراءات التصحيحية، الإنذار الشفهي، خفض الدرجة، إنهاء الخدمة","تأخر متكرر: محادثة ← إنذار شفهي ← إنذار كتابي ← إنهاء إن استمر، مع التوثيق في كل خطوة."],
+["الشكاوى والتظلمات","إجراءات التظلم، التحقيق، الالتماسات","موظف يعترض على تقييمه فيرفع تظلمًا للجنة مستقلة."],
+["الإضرابات والإغلاق والمقاطعة","الأسباب: ممارسات غير عادلة، مظالم اقتصادية. المنع: خطة استجابة، عمالة مؤقتة، حماية غير المضربين، استدامة سلاسل الإمداد","الإغلاق (Lockout) يبادر به صاحب العمل، والإضراب يبادر به العمال."]],
+sc:"شكوى تنمّر ضد مشرف. الأخصائي يضع خطة تحقيق محايدة، ويطمئن المشتكي بسياسة عدم الانتقام، ويقابل الجميع بالأسئلة نفسها، ويوثق، ثم يوصي بإجراء تأديبي متناسب.",
+q:[["الفرق الأساسي بين الوساطة والتحكيم:",["المحكّم يصدر قرارًا ملزمًا عادةً، والوسيط يسهّل الاتفاق فقط","الوسيط قاضٍ رسمي","التحكيم غير ملزم دائمًا","لا فرق بينهما"],0,"الوساطة طوعية النتيجة، والتحكيم يُنتج قرارًا."],
+["خطوة عادةً ما تسبق الإنذار الكتابي في التأديب التدريجي:",["الإنذار الشفهي","إنهاء الخدمة","خفض الدرجة","الإيقاف"],0,"التدرج يبدأ بالأخف."],
+["إغلاق صاحب العمل لمكان العمل في وجه العمال أثناء نزاع يُسمّى:",["الإغلاق (Lockout)","الإضراب","المقاطعة","التسريح"],0,"Lockout مبادرة صاحب العمل."]]},
+
+{id:"tech",g:"org",n:"إدارة التكنولوجيا",s:"توظيف التقنية لخدمة الموارد البشرية، ووضع سياسات استخدامها الآمن.",
+d:"استخدام التقنيات الحالية والجديدة والناشئة لدعم إدارة الموارد البشرية، ووضع السياسات والإجراءات التي تحكم استخدام التقنية في مكان العمل وتنفيذها.",
+h:"ثلاثي البيانات «سلامة، سرية، أمان» + «نسخ احتياطي واحتفاظ».",
+sub:[],
+c:[["برمجيات الموارد البشرية","ATS، نظام معلومات الموارد البشرية (HRIS)، نظام إدارة التعلم، نظام إدارة الأداء، تحليلات البيانات الضخمة، البرمجيات التعاونية، سلسلة الكتل، الذكاء الاصطناعي، التعلم الآلي","HRIS: قاعدة بيانات مركزية لكل معلومات الموظفين والرواتب والإجازات."],
+["إدارة البيانات","السلامة، السرية، الأمان، الإفصاح، النسخ الاحتياطي، السحابة، الأمن السيبراني، الاحتفاظ بالبيانات","سياسة احتفاظ: حذف بيانات المرشحين غير المقبولين بعد مدة محددة."],
+["الخدمة الذاتية الإلكترونية","الجداول، تسجيل الساعات، تحديث بيانات الاتصال، التسجيل في المزايا","موظف يحدّث عنوانه ويطلب إجازة من تطبيق الجوال دون الرجوع للموارد البشرية."],
+["سياسات استخدام التقنية","إحضار جهازك الخاص (BYOD)، الوصول عن بُعد، المواقع، الأجهزة الشخصية، المراسلة، البريد الشخصي وبريد الشركة","BYOD: يُسمح باستخدام الجوال الشخصي لبريد العمل بشرط تثبيت تطبيق حماية."],
+["وسائل التواصل الاجتماعي","المنصات الداخلية، سياسة التواصل الاجتماعي، العلامة التجارية","سياسة توضح ما يجوز للموظف نشره عن الشركة."]],
+sc:"الشركة تنتقل إلى HRIS سحابي. الموارد البشرية تحدد الصلاحيات حسب الدور، وتعتمد مصادقة ثنائية، وخطة نسخ احتياطي، وسياسة احتفاظ بالبيانات، وتدرّب الموظفين على الخدمة الذاتية.",
+q:[["سياسة تسمح للموظفين باستخدام أجهزتهم الشخصية للعمل:",["BYOD","ESS","ATS","LMS"],0,"Bring Your Own Device."],
+["قاعدة بيانات مركزية لمعلومات الموظفين:",["HRIS","ATS","LMS","ERG"],0,"Human Resource Information System."],
+["تمكين الموظف من تحديث بياناته وطلب إجازاته بنفسه إلكترونيًا:",["الخدمة الذاتية","التعلم الآلي","سلسلة الكتل","الأمن السيبراني"],0,"Employee Self-Service."]]},
+
+{id:"globalwf",g:"wp",n:"إدارة قوة عاملة عالمية النطاق",s:"إدارة الموظفين عبر الدول: التنقل والتأشيرات والمهام الدولية ونقل الأعمال.",
+d:"دور متخصص الموارد البشرية في إدارة القوى العاملة العالمية والمتنقلة لتحقيق أهداف المؤسسة.",
+h:"اتجاهات نقل الأعمال: Offshoring = بعيدًا، Nearshoring = لدولة مجاورة، Onshoring = داخل البلد.",
+sub:[],
+c:[["هياكل الدعم العالمي","متخصصو الهجرة والتنقل، مراكز التميز الجغرافية، التصنيف العالمي للوظائف، سياسات السفر الدولي","تصنيف وظيفي عالمي يجعل «مدير أول» يعني المستوى نفسه في الرياض ولندن."],
+["الهجرة والتنقل","القوانين، إجراءات التأشيرات ومتطلباتها، نفقات الكفالة","تخطيط مدة إصدار تأشيرة العمل قبل تاريخ بدء المهمة."],
+["المهام الدولية","توقعات الأداء، الصحة والسلامة، تسوية التعويضات، تقييم استعداد الموظف والأسرة، التدريب الثقافي واللغوي، منح تعليم الأبناء، إعانات السكن، إعادة الدمج","إعادة الدمج (Repatriation): خطة لعودة الموظف ووظيفة تستثمر خبرته، وإلا قد يستقيل بعد العودة."],
+["طرق نقل الأعمال","Offshoring، Onshoring، Nearshoring، فرق العمل عن بُعد","نقل مركز دعم فني إلى دولة مجاورة ذات توقيت قريب = Nearshoring."]],
+sc:"موظف سعودي سيُبتعث لإدارة مشروع في سنغافورة سنتين. الموارد البشرية تقيّم استعداد الأسرة، وترتب التأشيرة والسكن ومدارس الأبناء، وتقدم تدريبًا ثقافيًا، وتضع منذ البداية خطة لوظيفته بعد العودة.",
+q:[["نقل العمل إلى دولة مجاورة قريبة جغرافيًا وزمنيًا:",["Nearshoring","Offshoring","Onshoring","Outsourcing"],0,"Near = قريب."],
+["أهم ما يقلل استقالة الموظف بعد عودته من مهمة دولية:",["خطة إعادة دمج واضحة","زيادة بدل السكن خلال المهمة","تقصير مدة التأشيرة","التدريب اللغوي"],0,"إعادة الدمج تُخطط مبكرًا."],
+["«تقييم استعداد الأسرة» مثال على:",["أفضل ممارسات المهام الدولية","إدارة المخاطر","التأديب التدريجي","تحليل الوظيفة"],0,"فشل المهام الدولية يرتبط كثيرًا بتكيّف الأسرة."]]},
+
+{id:"risk",g:"wp",n:"إدارة المخاطر",s:"تحديد المخاطر وتقييمها وترتيبها، ثم تقليل احتمالها وأثرها ومراقبتها.",
+d:"تحديد المخاطر وتقييمها وترتيبها حسب الأولوية، واستخدام الموارد لتقليل احتمال وقوعها وأثرها، ثم رصدها والسيطرة عليها.",
+h:"ALE = SLE × ARO: الخسارة السنوية المتوقعة = خسارة الحادثة الواحدة × عدد مرات حدوثها المتوقع سنويًا.",
+sub:[],
+c:[["عمليات إدارة المخاطر","فهم السياق، تحديد المخاطر، تحليلها، ترتيبها. المعالجة: التجنب، التخفيف، المشاركة، الاحتواء","تخفيف: تدريب السلامة. مشاركة: شراء تأمين. تجنب: عدم دخول سوق عالي المخاطر."],
+["تقييم المخاطر النوعي والكمي","توقع الخسارة الواحدة (SLE)، توقع الخسارة السنوية (ALE)","حادثة تكلّف 50 ألفًا وتتكرر مرة كل 5 سنوات (0.2): ALE = 50,000 × 0.2 = 10,000 سنويًا."],
+["مصادر المخاطر وأنواعها","المصادر: فشل المشاريع، نقص الموارد. الأنواع: الأخطار، المالية، التشغيلية، الإستراتيجية","خطر تشغيلي: تعطّل نظام الرواتب يوم الصرف."],
+["تدقيق الامتثال","خطة التدقيق أو التحقيق، الإجراءات التصحيحية","تدقيق سنوي على ملفات الموظفين للتأكد من اكتمال الوثائق النظامية."],
+["ضمان الجودة","تحليل ما بعد العمل (After-action review)، معايير خاصة بالمجال","بعد إخلاء تجريبي: ماذا خططنا؟ ماذا حدث؟ لماذا؟ ماذا نحسن؟"],
+["استمرارية الأعمال","خطة استمرارية الأعمال والتعافي من الكوارث، الإخلاء والمحاكاة","موقع بديل وصلاحيات عمل عن بُعد جاهزة إن تعطّل المقر."],
+["الاستعداد للطوارئ","الأمراض المعدية، الكوارث الطبيعية، الطقس، الإرهاب، الكوارث البشرية؛ آليات التواصل، خطط الإخلاء","شجرة اتصال طارئة: كل مدير يتأكد من سلامة فريقه برسالة خلال ساعة."],
+["السلامة والأمن","العنف في مكان العمل، السرقة، الاحتيال، التجسس الصناعي، التخريب، التهديدات الداخلية، اختراق البيانات","التهديد الداخلي: موظف مستاء ينسخ بيانات العملاء قبل استقالته."],
+["الوقاية من الإصابات المهنية","تحديد الأخطار، التدريب على السلامة","جولة أسبوعية لرصد الأرضيات الزلقة والأسلاك المكشوفة."],
+["مكان عمل خالٍ من المخدرات","اختبار المخدرات، علاج التعاطي","سياسة تجمع الفحص مع برنامج علاج سري بدل الفصل الفوري."]],
+sc:"مستودع سجّل 3 إصابات انزلاق في سنة. تحليل: تكلفة كل إصابة نحو 40 ألفًا (SLE) و3 حوادث سنويًا (ARO)، فالخسارة السنوية المتوقعة 120 ألفًا. تركيب أرضيات مانعة للانزلاق بتكلفة 60 ألفًا مبرر ماليًا (تخفيف).",
+q:[["SLE = 20,000 وARO = 0.5. قيمة ALE:",["10,000","40,000","20,500","0.25"],0,"20,000 × 0.5 = 10,000."],
+["شراء وثيقة تأمين لنقل أثر الخطر إلى طرف آخر يُعدّ:",["مشاركة الخطر","تجنب الخطر","احتواء الخطر","تجاهل الخطر"],0,"المشاركة (النقل) تتم بالتأمين أو التعاقد."],
+["مراجعة منظمة بعد حدث أو تمرين لاستخلاص الدروس:",["تحليل ما بعد العمل","تحليل SWOT","تخطيط السيناريوهات","التدقيق المالي"],0,"After-action review أداة لضمان الجودة."]]},
+
+{id:"csr",g:"wp",n:"المسؤولية الاجتماعية للشركات",s:"التزام المؤسسة بالأخلاق والتنمية وتحسين حياة موظفيها ومجتمعها.",
+d:"التزام المؤسسة بالعمل بطريقة أخلاقية، والإسهام في التنمية الاقتصادية، مع تحسين جودة حياة موظفيها وأسرهم والمجتمع المحلي والعالمي.",
+h:"خطوات التنفيذ: «دراسة جدوى ← موافقة تنفيذية ← اختيار المستفيدين ← مؤشرات أداء ← تنظيم المشاركين».",
+sub:[],
+c:[["أنشطة الموارد البشرية الداعمة للاستدامة","حقوق الإنسان، ممارسات السلامة، معايير العمل، تطوير الأداء، التنوع والشمولية، التعويض، إدارة سلسلة التوريد","التأكد أن موردي الشركة لا يستخدمون عمالة أطفال."],
+["الفلسفات المؤسسية","التطوير، التكامل، القيمة المشتركة","القيمة المشتركة: برنامج تدريب شباب الحي يخدم المجتمع ويغذي خط مواهب الشركة معًا."],
+["خطوات تنفيذ إستراتيجية المسؤولية الاجتماعية","دراسة الجدوى، الموافقة التنفيذية، اختيار المستفيدين، مؤشرات الأداء، تنظيم المشاركين","مؤشر: عدد ساعات التطوع لكل موظف سنويًا."],
+["إشراك المجتمع المحلي","التمثيل في المجالس المحلية، المشاريع المشتركة، تطوع الموظفين","يوم تطوعي سنوي لتشجير حديقة عامة بالتعاون مع البلدية."]],
+sc:"الشركة تريد برنامج مسؤولية اجتماعية يعزز سمعتها كجهة عمل. الموارد البشرية تعد دراسة جدوى تربطه بالقيمة المقدمة للموظف (EVP)، وتحصل على موافقة الإدارة، وتختار جمعية محلية، وتقيس المشاركة وأثرها على المشاركة الوظيفية.",
+q:[["برنامج يحقق منفعة للمجتمع وللشركة معًا يعكس فلسفة:",["القيمة المشتركة","التبرع الخيري البحت","تخفيض التكاليف","الامتثال القانوني"],0,"Shared value تجمع الأثر الاجتماعي والعائد على الأعمال."],
+["أول خطوة في تنفيذ إستراتيجية المسؤولية الاجتماعية حسب النموذج:",["إعداد دراسة الجدوى","اختيار المستفيدين","تحديد المؤشرات","تنظيم المتطوعين"],0,"تبدأ بدراسة الجدوى ثم الموافقة التنفيذية."],
+["مراقبة ممارسات العمل لدى الموردين مثال على:",["إدارة سلسلة التوريد ضمن الاستدامة","التوظيف الخارجي","الخدمة الذاتية","التحكيم"],0,"الاستدامة تمتد إلى سلسلة التوريد."]]}
+];
+
+let GL=[
+];
+
+const SJ={
+"lead-nav":[
+["كُلّفت بتنفيذ مبادرة العمل الهجين. مدير العمليات، وهو صاحب أكبر نفوذ غير رسمي بين المديرين، متحفّظ عليها ويؤخر فريقه. ما أفضل خطوة أولى؟",["الاجتماع به منفردًا لفهم تحفّظه وربط المبادرة بأهداف قسمه","رفع الأمر للرئيس التنفيذي ليؤكد إلزامية المبادرة لجميع الأقسام","استثناء قسمه مؤقتًا حتى تنجح المبادرة في بقية الأقسام","إرسال تعميم رسمي لكل المديرين يذكّرهم بموعد التطبيق ومسؤولياتهم"],0,"فهم الهيكل غير الرسمي والإقناع يسبقان التصعيد. الفخ: التصعيد للرئيس يبدو حازمًا، لكنه يخسرك حليفًا مؤثرًا قبل أن تفهم اعتراضه."],
+["موظفة متميزة رُقّيت مشرفة، وبعد شهرين فقدت حماسها وتقول إنها لا تعرف كيف توزّع المهام على فريقها. ما الأنسب؟",["ترتيب موجّه من المشرفين ذوي الخبرة مع تدريب مركّز على التفويض","منحها مكافأة تقديرية تعيد إليها الحماس وتؤكد ثقة الإدارة بها","اقتراح إعادتها إلى وظيفتها السابقة حفاظًا على أدائها المتميز","منحها مهلة حتى التقييم السنوي لتكتسب الخبرة بالممارسة وحدها"],0,"أصل المشكلة نقص مهارة، والمال لا يعالجه. الفخ: المكافأة تبدو تحفيزًا لكنها تعالج العَرَض فقط (الراتب عامل صحي عند هيرزبرج)."]],
+"ethics":[
+["طلب مدير قسم الاطلاع على ملف تحقيق سابق لموظف ينوي نقله إلى قسمه. ما التصرف الأنسب؟",["الاعتذار لأن الملف سري، وتوضيح ما تسمح السياسة بمشاركته","إرسال الملف لأنه سيصبح مديره المباشر ويحتاج معرفة تاريخه","تلخيص أبرز ما في الملف شفهيًا دون تسليمه أي وثيقة مكتوبة","أخذ موافقة الموظف أولًا ثم إرسال الملف كاملًا إلى المدير"],0,"ملفات التحقيق لا يطّلع عليها إلا من يحتاجها وظيفيًا. الفخ: التلخيص الشفهي يبدو حلًا وسطًا لكنه إفشاء أيضًا، وموافقة الموظف قد تكون تحت ضغط."],
+["اكتشفت أن زميلًا في الموارد البشرية اعتمد بدل سكن لصديقه لا يستحقه وفق السياسة. ما خطوتك الأولى؟",["التحقق من الوقائع ثم رفعها لمديرك أو عبر قناة الإبلاغ المعتمدة","إلغاء البدل من النظام فورًا لأن استمراره يكبّد الشركة خسائر","مواجهة الزميل في اجتماع الفريق ليكون عبرة في الالتزام بالسياسة","التحدث معه وديًا ومنحه فرصة لتصحيح الخطأ دون إبلاغ أي جهة"],0,"الوكيل الأخلاقي يتحقق ثم يبلّغ عبر القنوات الصحيحة. الفخ: الإلغاء المنفرد يتجاوز صلاحياتك، والتسوية الودية تخفي مخالفة عن المؤسسة."]],
+"dei":[
+["أخبرك موظف أن زملاءه يسخرون من لهجته في الاجتماعات، ويقولون إنه مجرد مزاح. ما الأنسب؟",["أخذ البلاغ بجدية وتوثيقه، ومعالجة السلوك مع المدير المباشر","نقله إلى فريق آخر يشعر فيه بالراحة إلى أن يهدأ الوضع","إرسال تعميم لكل الشركة عن الاحترام دون ذكر أسماء أو تفاصيل","نصحه بالرد عليهم بلطف لأن المزاح جزء من ثقافة الفريق غالبًا"],0,"هذه اعتداءات مصغّرة تهدم الشمولية. الفخ: نقل الموظف يبدو حماية له، لكنه يعاقب المتضرر ويترك السلوك قائمًا."],
+["أظهرت مراجعة الأجور أن المحاسبات يتقاضين أقل بـ 8% من المحاسبين بالخبرة والأداء نفسيهما. ما الخطوة التالية؟",["تحليل أسباب الفجوة بالتفصيل ثم اقتراح خطة تصحيح على الإدارة","رفع رواتب جميع المحاسبات بنسبة 8% فورًا لإغلاق الفجوة","تأجيل الإعلان حتى مراجعة السنة القادمة للتأكد من ثبات النتيجة","مشاركة النتائج مع الموظفات مباشرة التزامًا بمبدأ الشفافية"],0,"القرار يُبنى على تحليل الأسباب ثم خطة معتمدة. الفخ: الرفع الفوري يبدو عادلًا، لكنه متسرّع وخارج صلاحياتك."]],
+"rel":[
+["مديرا قسمين يتنازعان على ميزانية تدريب مشتركة ويطلبان منك الحسم. ما الأنسب؟",["جمعهما لتحديد احتياج كل قسم والبحث عن توزيع يخدم الطرفين","تقسيم الميزانية بينهما بالتساوي لأنه الحل الأكثر عدلًا وسرعة","منح الأولوية للقسم الأكبر لأنه يضم عددًا أكبر من الموظفين","رفع الأمر للمدير العام لأن الحسم بين مديرين خارج صلاحياتك"],0,"أسلوب التعاون يبحث عن المصالح المشتركة. الفخ: التقسيم المتساوي حل وسط سريع يبدو عادلًا لكنه يتجاهل الاحتياج الفعلي."],
+["رفع مزوّد التأمين الطبي السعر 15% عند التجديد. ما أفضل نهج للتفاوض؟",["فهم أسباب الزيادة ثم طرح بدائل كتعديل التحمّل أو عقد أطول","إبلاغه برفض الزيادة وأن الشركة ستنتقل لمزوّد آخر إن أصرّ عليها","قبول الزيادة حفاظًا على علاقة طويلة واستقرار التغطية للموظفين","جمع عروض أرخص من مزوّدين آخرين والتوقيع مع أقلها سعرًا مباشرة"],0,"المساومة على المصالح تفتح خيارات تخدم الطرفين. الفخ: التهديد مساومة على المواقف قد تُفشل التفاوض، والأرخص قد يعني تغطية أضعف."]],
+"comm":[
+["صدر قرار بتغيير ساعات الدوام في رمضان، والموظفون مستاؤون من الغموض. ما أول إجراء؟",["إبلاغ المديرين أولًا ثم رسالة واضحة بالسبب والموعد وقناة للأسئلة","نشر القرار في البريد الرسمي فقط تجنبًا لفتح باب الجدل حوله","عقد اجتماع عام فورًا يحضره الجميع لشرح القرار والرد على الاعتراضات","الانتظار بضعة أيام حتى يتقبّل الموظفون القرار ثم توضيح التفاصيل"],0,"الرسالة الواضحة عبر القنوات الصحيحة، والمديرون يُبلّغون أولًا ليجيبوا فرقهم. الفخ: الاجتماع العام الفوري قبل تجهيز المديرين يبدو شفافًا لكنه يربك الرسالة."],
+["جاءك موظف منفعل يعترض على تقييم أدائه. ما الأنسب في بداية اللقاء؟",["الإنصات دون مقاطعة وإعادة صياغة كلامه للتأكد من فهم مشكلته","شرح منهجية التقييم ومعاييره له فورًا حتى يدرك عدالة النتيجة","طمأنته بأنك ستراجع التقييم مع مديره وتعمل على تعديله لصالحه","إحالته إلى مديره المباشر لأنه صاحب التقييم والأقدر على شرحه"],0,"الإنصات الفعّال يسبق الحل. الفخ: الوعد بالتعديل يريحه لحظيًا لكنه وعد لا تملكه، والشرح الفوري يتجاهل انفعاله."]],
+"global":[
+["عُيّن مدير من ثقافة أخرى، وبعد شهر يشتكي فريقه أنه حاد لأنه ينتقد العمل علنًا وبصراحة شديدة. ما الأنسب؟",["توعية ثقافية للطرفين وتدريب المدير على تقديم الملاحظات محليًا","توجيه إنذار رسمي للمدير لأن سلوكه يخالف قيم الاحترام في الشركة","توضيح للفريق أن هذا أسلوب إدارة عالمي وعليهم التكيّف معه","نقل المدير إلى إدارة أقل احتكاكًا بالموظفين حتى يتأقلم"],0,"الفجوة ثقافية (سياق منخفض مقابل عالٍ) لا سوء نية. الفخ: الإنذار يعامل اختلافًا ثقافيًا كأنه مخالفة، وإلزام طرف واحد بالتكيف لا يبني الشمولية."],
+["فريق موزّع بين الرياض والقاهرة وكوالالمبور، والاجتماع الأسبوعي دائمًا في وقت يناسب الرياض فقط. ما الأنسب؟",["تدوير موعد الاجتماع بين المناطق الزمنية مع تسجيله للغائبين","إبقاء الموعد لأن المقر الرئيسي وأغلب صناع القرار في الرياض","جعل حضور الفرق الأخرى اختياريًا وإرسال التسجيل لها بعد الاجتماع","استبدال الاجتماع بتقارير مكتوبة أسبوعية من كل فريق"],0,"مراعاة المناطق الزمنية من أفضل ممارسات القوى العاملة العالمية. الفخ: «المقر يقرر» يبدو منطقيًا لكنه يُقصي بقية الفرق."]],
+"acumen":[
+["طلب منك مديرك تبرير ميزانية برنامج إرشاد للموظفين الجدد. ما أقوى طريقة؟",["دراسة جدوى تربط البرنامج بتكلفة دوران الجدد ومؤشرات الأعمال","استبيان يُظهر حماس الموظفين الجدد للبرنامج ورغبتهم في الالتحاق به","عرض تجارب شركات منافسة كبرى طبّقت برامج إرشاد مشابهة","تقديم وصف تفصيلي لمحتوى البرنامج وجدوله ومرشديه المقترحين"],0,"الإدارة تقتنع بلغة الأعمال والأرقام. الفخ: الاستبيان وتجارب المنافسين وتفاصيل المحتوى لا تُثبت عائدًا على الأعمال."],
+["تخطط الشركة لدخول سوق دولة جديدة خلال سنة. ما أول ما تفعله الموارد البشرية؟",["فهم الخطة وتقدير احتياجات المواهب وسوق العمل وأنظمة الدولة","البدء بالإعلان عن الوظائف القيادية مبكرًا لضمان استقطاب الأفضل","تجهيز نسخة من سياسات المقر لتطبيقها مباشرة في الفرع الجديد","انتظار طلب رسمي من الإدارة يحدد الوظائف المطلوبة وميزانيتها"],0,"الوعي التجاري يعني الاستعداد المبكر المتوائم مع الإستراتيجية. الفخ: الإعلان المبكر تنفيذ قبل الفهم، والانتظار يجعل الموارد البشرية متلقيًا لا شريكًا."]],
+"consult":[
+["يطلب مدير المبيعات دورة تحفيز لأن فريقه لا يحقق الأهداف. ما الخطوة الأولى؟",["تشخيص السبب الحقيقي بالبيانات والمقابلات قبل اقتراح أي حل","التعاقد مع مدرب تحفيز معتمد لأن المدير أدرى باحتياج فريقه","اقتراح نظام حوافز مالية مرتبط بالأهداف بدل الدورة التدريبية","مراجعة الأهداف مع المدير وخفضها إلى مستوى يمكن للفريق تحقيقه"],0,"المستشار يشخّص قبل أن يصف الحل. الفخ: تنفيذ طلب العميل كما هو، أو القفز إلى حل بديل (حوافز، خفض أهداف) قبل معرفة السبب."],
+["بعد إطلاق نظام الإجازات الإلكتروني، ما زال كثيرون يرسلون طلبات ورقية. ما الأنسب؟",["فهم أسباب المقاومة وتقديم دعم مبسّط ثم موعد لإيقاف الورقي","رفض أي طلب ورقي فورًا حتى يضطر الجميع لاستخدام النظام الجديد","قبول الطريقتين بلا موعد نهائي حتى لا يتضايق أحد من التغيير","إصدار تعميم من الإدارة العليا يُلزم الجميع بالنظام دون استثناء"],0,"إدارة التغيير تعالج المقاومة بالدعم ثم الترسيخ (إعادة التجميد عند لوين). الفخ: الإلزام الفوري يزيد المقاومة، وترك الطريقتين لا يرسّخ التغيير."],
+["موظف طلب تصحيح راتبه قبل أسبوعين ولم يتلقَّ ردًا. ماذا تفعل؟",["متابعة الطلب حتى حله وإبلاغه بالموعد، ثم معالجة سبب التأخير","توضيح أن الإدارة المالية تتولى التصحيح وتزويده برقم التواصل معها","طلب إعادة إرسال الطلب عبر البوابة لضمان تسجيله وتتبعه هذه المرة","وعده بحل المشكلة اليوم نفسه حتى يطمئن ثم متابعة الأمر مع المالية"],0,"التميز في الخدمة: تحمّل المسؤولية والمتابعة ثم إصلاح العملية. الفخ: الوعد بالحل اليوم يرضيه الآن ويخذله إن لم يتحقق، والإحالة تنقل المسؤولية."]],
+"analytic":[
+["ارتفع الغياب في أحد الفروع، ومديره يقول إن السبب تراخي الموظفين. ما الأنسب؟",["تحليل بيانات الغياب ومقارنتها بالفروع الأخرى قبل الاستنتاج","تطبيق خصومات الغياب بصرامة لأن المدير أعرف بفريقه وظروفه","إطلاق استبيان رضا على مستوى الشركة لقياس معنويات الموظفين","تنظيم ورشة عن الانضباط الوظيفي لموظفي الفرع خلال الأسبوع"],0,"القرار المستند إلى الأدلة يبدأ بالبيانات. الفخ: تفسير المدير رأي وليس دليلًا، والاستبيان الشامل أوسع من المشكلة."],
+["جاءت نتائج استبيان المشاركة إيجابية جدًا، لكن نسبة من أجابوا عليه 15% فقط. كيف تتعامل؟",["التنبيه لضعف تمثيل العينة ودعم النتائج بمصادر أخرى قبل القرار","إعلان النتائج للإدارة لأنها تعكس آراء من اهتموا بالمشاركة فعلًا","استبعاد الاستبيان كليًا لأن العينة لا يُعتمد عليها في أي استنتاج","إعادة إرسال الاستبيان نفسه فورًا حتى ترتفع نسبة المشاركة"],0,"صحة الاستنتاج تعتمد على تمثيل العينة. الفخ: النتيجة الجميلة مغرية للإعلان، والاستبعاد الكامل يهدر بيانات مفيدة."]],
+"hrstrat":[
+["اعتمدت الشركة إستراتيجية تحول رقمي خلال 3 سنوات. ما دورك الأنسب؟",["تحليل فجوة المهارات الرقمية واقتراح خطة مواهب متوائمة معها","التعاقد مع منصة تعلم إلكتروني تغطي المهارات الرقمية لكل الموظفين","البدء بتوظيف متخصصين رقميين لأن السوق تنافسي ويصعب الانتظار","انتظار طلبات الأقسام لأنها الأعرف باحتياجها من المهارات الرقمية"],0,"إستراتيجية الموارد البشرية تُشتق من إستراتيجية المؤسسة. الفخ: المنصة والتوظيف حلول جاهزة قبل تحديد الفجوة."],
+["مشروع نظام الأداء الجديد متأخر أسبوعين بسبب مهمة على المسار الحرج. ما الأنسب؟",["إبلاغ راعي المشروع وتحليل الأثر وإعادة توزيع الموارد على المهمة","تقليص مدة تدريب المستخدمين لتعويض الأسبوعين والحفاظ على الموعد","مواصلة العمل وتعويض التأخير في المراحل اللاحقة دون إرباك الإدارة","تأجيل موعد الإطلاق شهرين لضمان عدم تكرار أي تأخير لاحقًا"],0,"الشفافية في الرصد والمراقبة ثم التصحيح. الفخ: تقليص التدريب يوفر وقتًا الآن ويُفشل التطبيق لاحقًا، والإخفاء يفقدك ثقة الراعي."]],
+"ta":[
+["أثناء مقابلة سأل مدير القسم المرشحة: «هل تخططين للزواج قريبًا؟». ماذا تفعل بعد المقابلة؟",["توجيهه على انفراد بشأن الأسئلة غير المرتبطة بالوظيفة وبدائلها","عدم اتخاذ إجراء لأن المرشحة أجابت دون اعتراض ولم تتقدم بأي شكوى","استبعاده من لجان المقابلات القادمة حتى يحضر دورة في التوظيف","إرسال اعتذار رسمي للمرشحة باسم الشركة عن السؤال غير المناسب"],0,"توجيه المديرين المكلّفين بالتعيين جزء من دورك. الفخ: عدم اعتراض المرشحة لا يجعل السؤال مقبولًا، والاستبعاد عقاب قبل التوجيه."],
+["مرشح ممتاز يطلب راتبًا أعلى من الحد الأعلى للنطاق. ما الأنسب؟",["استكشاف عناصر أخرى في الحزمة ضمن الصلاحيات بالتنسيق مع المدير","الموافقة على الراتب المطلوب لأن خسارة مرشح ممتاز أكبر تكلفة","الاعتذار للمرشح لأن السياسة لا تسمح بتجاوز الحد الأعلى للنطاق","تعيينه بالحد الأعلى مع وعد بمراجعة راتبه بعد انتهاء فترة التجربة"],0,"التفاوض على العرض يشمل الحزمة كاملة (بدلات، مرونة، مكافأة توقيع). الفخ: تجاوز النطاق يخلق مشكلة إنصاف داخلي، والوعد بزيادة التزام غير مضمون."],
+["ارتفعت استقالات الموظفين الجدد خلال أول 3 أشهر. بماذا تبدأ؟",["مراجعة تجربة التهيئة ومقابلة المغادرين والجدد الحاليين لفهم السبب","رفع رواتب التعيين لأنها السبب الأكثر شيوعًا للاستقالة المبكرة","تغيير قنوات التوظيف بحثًا عن مرشحين أكثر التزامًا واستقرارًا","تمديد فترة التجربة لاختبار التزام الموظف قبل تثبيته رسميًا"],0,"التشخيص أولًا: قد تكون المشكلة في التهيئة أو في توقعات غير واقعية. الفخ: رفع الرواتب حل مكلف لسبب غير معروف."]],
+"engage":[
+["علمت أن موظفًا متميزًا يفكر في الاستقالة. ما الأنسب؟",["اقتراح مقابلة بقاء مع مديره لفهم احتياجاته ومناقشة فرص تطوره","تجهيز عرض مضاد بزيادة في الراتب قبل أن يتلقى عرضًا من جهة أخرى","انتظار قراره النهائي احترامًا لخصوصيته وعدم الضغط عليه","بدء البحث عن بديل له فورًا لضمان استمرارية العمل إن غادر"],0,"مقابلة البقاء تكشف السبب قبل فوات الأوان. الفخ: العرض المضاد المالي قد لا يعالج السبب الحقيقي."],
+["مدير يعطي جميع أعضاء فريقه تقدير «ممتاز» كل سنة. ما الأنسب؟",["مناقشة المعايير معه وإشراكه في جلسة معايرة مع بقية المديرين","تعديل التقييمات في النظام بما يتوافق مع التوزيع المعتمد في الشركة","اعتماد تقييماته لأنه الأعرف بأداء فريقه ولا يوجد ما يثبت العكس","إبلاغ الإدارة العليا لاتخاذ إجراء بحقه بسبب مخالفة السياسة"],0,"المعايرة توحّد المعايير وتقلل تحيز التساهل. الفخ: التعديل بنفسك يتجاوز صلاحياتك، والتصعيد يسبق التوجيه."],
+["أظهر استبيان المشاركة ضعفًا في «التقدير». ما الأنسب بعد إعلان النتائج؟",["مجموعات تركيز لفهم معنى التقدير لديهم ثم خطة عمل بمؤشرات","إطلاق برنامج مكافآت مالية ربع سنوي لجميع الموظفين المتميزين","تدريب المديرين فورًا على أساليب التقدير المعنوي لفرقهم","إعادة الاستبيان بعد شهر للتأكد من دقة النتيجة قبل أي إجراء"],0,"الأرقام تُظهر «ماذا»، ومجموعات التركيز تُظهر «لماذا». الفخ: المكافآت والتدريب افتراضات غير مُختبرة لسبب الضعف."]],
+"ld":[
+["يطلب مدير دورة «إكسل متقدم» لكل فريقه المكوّن من 20 موظفًا. ماذا تفعل أولًا؟",["تحليل الاحتياجات لمعرفة من يحتاج التدريب ولأي مهام","حجز الدورة للفريق كاملًا لأن المدير أدرى باحتياج فريقه","إرسال مكتبة فيديوهات مجانية للفريق بدل الدورة توفيرًا للميزانية","تأجيل الطلب للسنة القادمة لأنه غير مدرج في خطة التدريب"],0,"ADDIE يبدأ بالتحليل. الفخ: تنفيذ الطلب كما هو يهدر الميزانية على من لا يحتاجه."],
+["بعد برنامج تدريبي على خدمة العملاء لم تنخفض الشكاوى. ما الأنسب؟",["التحقق من تطبيق المهارات في العمل ومن أن المشكلة تدريبية","إعادة البرنامج نفسه لترسيخ المهارات لأن التعلم يحتاج تكرارًا","التعاقد مع جهة تدريب أخرى لأن المدرب الحالي لم يحقق النتيجة","إيقاف تدريب خدمة العملاء وتوجيه الميزانية لمبادرات أخرى"],0,"مرحلة التقييم تبحث في انتقال أثر التعلم إلى العمل. الفخ: الإعادة أو تغيير المدرب يفترضان أن المشكلة في التدريب نفسه."]],
+"rewards":[
+["يشتكي موظف أن زميلًا جديدًا في وظيفته نفسها يتقاضى أكثر منه. ما الأنسب؟",["تحليل الفرق (خبرة، أداء، سوق) ومراجعة الإنصاف الداخلي ثم الرد بشفافية","إبلاغه بلطف أن الرواتب سرية ولا يمكن مناقشة راتب زميل آخر","رفع راتبه ليتساوى مع زميله تجنبًا لخسارة موظف ذي خبرة","توضيح أن رواتب السوق ارتفعت وأن الموظفين الجدد يُعيَّنون بأسعار اليوم"],0,"الإنصاف الداخلي يُفحص بالتحليل. الفخ: «الرواتب سرية» ينهي الحوار ويزيد الشعور بالظلم، والرفع الفوري قرار قبل التحليل."],
+["تتعثر الشركة في توظيف مهندسي بيانات لأن عروضها أقل من السوق. ما الأنسب؟",["مراجعة بيانات السوق واقتراح نطاق خاص أو علاوة سوقية للوظيفة","رفع سلّم الرواتب للشركة كلها للحفاظ على الإنصاف الداخلي","تخفيف متطلبات الوظيفة لتوسيع قاعدة المرشحين بالرواتب الحالية","الاعتماد على متعاقدين مؤقتين حتى يستقر سوق رواتب هذه الوظيفة"],0,"التنافسية الخارجية تُعالج بدقة للوظائف النادرة. الفخ: الرفع الشامل مكلف ولا يستهدف المشكلة، وتخفيف المتطلبات يضعف جودة التعيين."]],
+"hrstruct":[
+["مديرو الفروع يشتكون أن الموارد البشرية المركزية بطيئة ولا تفهم احتياجاتهم. ما الأنسب؟",["تعيين شركاء أعمال للفروع وإبقاء المعاملات في الخدمات المشتركة","منح كل فرع فريق موارد بشرية مستقلًا بصلاحيات وسياسات خاصة به","زيادة عدد موظفي الموارد البشرية في المقر لتسريع إنجاز الطلبات","إطلاق بوابة خدمة ذاتية تتيح للمديرين إنجاز طلباتهم بأنفسهم"],0,"شريك الأعمال يقرّب الموارد البشرية من الأقسام دون فقدان الكفاءة. الفخ: الاستقلال التام يضيّع التوحيد، والبوابة تعالج السرعة لا فهم الاحتياج."],
+["تفكر الإدارة في إسناد الرواتب إلى جهة خارجية. ما دورك الأنسب؟",["تحليل التكلفة والمخاطر كسرية البيانات ووضع معايير للمزوّد","التحفظ على الفكرة لأن فريق الرواتب الحالي يعرف الأنظمة جيدًا","دعم القرار فورًا لأن الإسناد يخفض التكاليف دائمًا ويحسن الجودة","ترك القرار للإدارة المالية لأنها المسؤولة عن الميزانية والتكاليف"],0,"الإسناد قرار أعمال يحتاج تحليلًا. الفخ: التحفظ لحماية الفريق يقدّم مصلحة داخلية على مصلحة المؤسسة، والموافقة الفورية تتجاهل المخاطر."]],
+"od":[
+["بعد شهر من تكوين فريق جديد كثُرت الخلافات، ويريد المدير حلّ الفريق. ما الأنسب؟",["شرح أنها مرحلة «العصف» واقتراح جلسة لتحديد الأدوار","الموافقة على حل الفريق وإعادة تشكيله بأعضاء أكثر انسجامًا","استبعاد أكثر الأعضاء إثارة للخلاف ليستقر الفريق بسرعة","ترك الفريق يحل خلافاته بنفسه لأن التدخل يُضعف استقلاليته"],0,"فهم مراحل تاكمان يمنع قرارات متسرعة. الفخ: حل الفريق أو الاستبعاد يعالج مرحلة طبيعية كأنها فشل."],
+["بعد دمج قسمين تداخلت الصلاحيات وتأخرت القرارات. ما الأنسب؟",["تحليل الهيكل والأدوار والأنظمة (مثل 7S) ثم توضيح الصلاحيات","إضافة مستوى إداري جديد يتولى التنسيق بين فريقي القسمين","إعادة فصل القسمين لأن الدمج أثبت عدم جدواه على أرض الواقع","تدريب الموظفين على إدارة الوقت واتخاذ القرار بشكل أسرع"],0,"التحليل التنظيمي يحدد أين الخلل. الفخ: مستوى إداري إضافي يزيد البطء، والتدريب يعالج عَرَضًا لمشكلة هيكلية."]],
+"wfm":[
+["ثلاثة مديرين رئيسيين سيتقاعدون خلال سنتين ولا بديل واضح لهم. ما الأنسب؟",["تقييم المرشحين الداخليين ووضع خطط تطوير ونقل للمعرفة","الإعلان عن الوظائف خارجيًا الآن لأن استقطاب القيادات يستغرق وقتًا","التفاوض مع المديرين على تمديد خدمتهم حتى تتضح البدائل","التعاقد مع شركة بحث تنفيذي قبل التقاعد بستة أشهر"],0,"تخطيط التعاقب يبدأ مبكرًا (شبكة 9-Box). الفخ: التمديد يؤجل المشكلة، والبحث الخارجي وحده يهمل المواهب الداخلية."],
+["مشروع مدته 6 أشهر يحتاج خبراء أمن سيبراني غير متوفرين داخليًا. ما الأنسب؟",["الاستعانة بمتعاقدين أو مستشارين متخصصين لمدة المشروع","توظيف خبراء بعقود دائمة لأن الأمن السيبراني احتياج متزايد","ابتعاث موظفين لبرنامج تدريبي مكثف يسبق بدء المشروع","تأجيل المشروع حتى تتوفر الكفاءات المطلوبة داخل الشركة"],0,"الحاجة المؤقتة تناسبها إستراتيجية Borrow. الفخ: التوظيف الدائم التزام طويل لحاجة قصيرة، والتدريب أبطأ من مدة المشروع."]],
+"er":[
+["تقدّمت موظفة بشكوى تحرّش ضد مشرفها وطلبت ألا تخبر أحدًا. ما الأنسب؟",["شرح أن السرية ستُحفظ قدر الإمكان لا كليًا لأن التحقيق لازم","وعدها بالسرية التامة حتى تشعر بالأمان وتكمل روايتها بالتفصيل","احترام رغبتها وتوثيق الشكوى دون تحقيق إلى أن تقرر المضي فيها","إبلاغ المشرف فورًا ليقدّم روايته قبل أن تنتشر الشكوى"],0,"المؤسسة ملزمة بالتحقيق متى علمت. الفخ: وعد السرية التامة يبدو تعاطفًا لكنه وعد لا يمكن الوفاء به، وتأجيل التحقيق يُبقي الخطر."],
+["يريد مدير فصل موظف كثير التأخر، ولا يوجد أي إنذار سابق موثق. ما الأنسب؟",["نصح المدير بتطبيق التأديب التدريجي وفق السياسة وتوثيق كل خطوة","الموافقة على الفصل لأن التأخر المتكرر يضر الفريق ويخالف اللائحة","نقل الموظف إلى قسم آخر بمواعيد أكثر مرونة تناسب ظروفه","الاكتفاء بخصم أيام التأخير من راتبه دون إجراءات تأديبية أخرى"],0,"التأديب التدريجي والتوثيق يحميان العدالة والمؤسسة. الفخ: الفصل دون إنذار موثق يعرّض المؤسسة لنزاع."],
+["بعد أن أبلغ موظف عن مخالفة مالية، بدأ مديره يستبعده من الاجتماعات. ما الأنسب؟",["التعامل معه كانتقام محتمل: توثيق وتحقيق وتذكير المدير","نقل الموظف لقسم آخر حمايةً له من أي احتكاك إضافي مع مديره","نصح الموظف بالصبر لأن العلاقة ستتحسن بعد انتهاء التحقيق المالي","انتظار شكوى رسمية من الموظف قبل اتخاذ أي خطوة بشأن المدير"],0,"حماية المبلّغين من أسس منع الانتقام. الفخ: النقل يعاقب المبلّغ، وانتظار الشكوى الرسمية يترك الضرر يتفاقم."]],
+"tech":[
+["أرسل موظف ملف الرواتب كاملًا بالخطأ إلى مجموعة بريد كبيرة. ما أول إجراء؟",["احتواء الحادثة وإبلاغ أمن المعلومات ثم اتباع الإجراءات","التحقيق مع الموظف فورًا لتحديد المسؤولية واتخاذ الإجراء المناسب","إرسال رسالة اعتذار لجميع المستلمين وطلب عدم تداول الملف","إبلاغ جميع الموظفين بالحادثة التزامًا بمبدأ الشفافية"],0,"الأولوية للاحتواء ثم التحقيق. الفخ: محاسبة الموظف أولًا تؤخر الاحتواء، والاعتذار وحده لا يحذف البيانات."],
+["يستخدم الموظفون جوالاتهم الشخصية لبريد العمل دون أي ضوابط. ما الأنسب؟",["وضع سياسة BYOD مع تقنية المعلومات بضوابط أمان وخصوصية","منع استخدام الأجهزة الشخصية في العمل منعًا لأي اختراق محتمل","توفير أجهزة جوال مخصصة للعمل لجميع الموظفين على نفقة الشركة","توعية الموظفين بمخاطر الأجهزة الشخصية وترك القرار لهم"],0,"السياسة توازن بين المرونة والأمان. الفخ: المنع التام غير عملي ويُخالَف سرًا، والتوعية وحدها بلا ضوابط."]],
+"globalwf":[
+["موظف سيُبتعث سنتين إلى فرع دبي مع أسرته ويبدو قلقًا. ما الأنسب قبل السفر؟",["تقييم استعداده واستعداد أسرته مع دعم الانتقال وخطة للعودة","رفع بدل الابتعاث لتعويضه عن أعباء الانتقال وطمأنته ماليًا","التركيز على إنهاء التأشيرات والسكن لأنها أكبر مصادر القلق عادةً","ترشيح موظف آخر أقل ارتباطات أسرية لتقليل مخاطر فشل المهمة"],0,"نجاح المهام الدولية يعتمد على تكيّف الأسرة وخطة العودة. الفخ: البدل المالي والإجراءات لا تعالج القلق وحدها."],
+["للشركة فروع في 4 دول وتريد سياسة إجازات موحّدة. ما الأنسب؟",["إطار عام موحّد يسمح بتعديلات محلية تتوافق مع أنظمة كل دولة","تطبيق سياسة المقر في جميع الفروع حرفيًا لضمان المساواة الكاملة","ترك كل فرع يضع سياسته لأنه الأعرف بأنظمة دولته وثقافتها","اعتماد أعلى استحقاق في الدول الأربع وتطبيقه على جميع الفروع"],0,"الموازنة بين التوحيد والاحتياج المحلي. الفخ: سياسة المقر حرفيًا قد تخالف أنظمة دول أخرى، وأعلى استحقاق مكلف بلا مبرر."]],
+"risk":[
+["لاحظت أن عمال المستودع لا يلتزمون بارتداء معدات السلامة. ما الأنسب؟",["فهم الأسباب مع المشرفين ثم التدريب والتطبيق المتسق","تطبيق خصومات فورية على المخالفين لردع غيرهم عن التهاون","تعليق لوحات توعوية في المستودع تذكّر بأهمية معدات السلامة","رفع تقرير للإدارة العليا يوضح حجم المخالفات وخطورتها"],0,"الوقاية تجمع فهم الأسباب والتدريب والتطبيق المتسق. الفخ: الخصم وحده لا يعالج السبب (ربما المعدات غير مريحة)، واللوحات نشاط شكلي."],
+["أطلق موظف تهديدًا لفظيًا بإيذاء زميله بعد مشادة. ما أول إجراء؟",["تأمين سلامة الزميل وإبلاغ الأمن وفق الخطة ثم التحقيق","تهدئة الطرفين وعقد جلسة صلح بينهما لاحتواء الموقف بسرعة","فصل الموظف فورًا لأن التهديد بالعنف لا يُتسامح معه مطلقًا","توثيق الحادثة في ملف الموظف ومراقبة سلوكه خلال الفترة القادمة"],0,"السلامة أولًا ثم التحقيق. الفخ: الفصل الفوري يتجاوز التحقيق، والتهدئة أو المراقبة وحدها تتجاهل الخطر."]],
+"csr":[
+["تريد الإدارة برنامج تطوع للموظفين، لكن المشاركة في المبادرات السابقة كانت ضعيفة. ما الأنسب؟",["ربط البرنامج بقضايا تهم الموظفين مع تسهيل المشاركة وقياس الأثر","ربط المشاركة في التطوع بتقييم الأداء السنوي لضمان الالتزام","اختيار جمعية معروفة يدعمها الرئيس التنفيذي لإعطاء البرنامج ثقلًا","تقديم مكافأة مالية لكل موظف يشارك في البرنامج التطوعي"],0,"إشراك الموظفين يرفع المشاركة ويحقق القيمة المشتركة. الفخ: الإلزام أو المكافأة المالية يُفرغان التطوع من معناه."],
+["اكتشفت أن مورّد خدمات النظافة يتأخر في دفع رواتب عماله. ما الأنسب؟",["مراجعة التزام المورّد بمعايير العمل في العقد عبر الجهة المعنية","عدم التدخل لأن العمال يتبعون المورّد قانونيًا وليسوا موظفي الشركة","دفع رواتبهم مباشرة من الشركة ثم خصمها من مستحقات المورّد","إنهاء العقد مع المورّد فورًا والبحث عن مورّد بديل"],0,"المسؤولية الاجتماعية تمتد إلى سلسلة التوريد. الفخ: «ليسوا موظفينا» يتجاهل أثر ذلك على الشركة، والإنهاء الفوري يضر العمال أنفسهم."]]
+};
+const KFIX={
+"intro":{1:["الخبرة في الموارد البشرية","الذكاء التجاري والتنافسي","إدارة القوى العاملة والمواهب","القدرة التحليلية والبيانات"],2:["كيف يطبّق المتخصص معرفته؟","ماذا يعرف المتخصص من مبادئ المهنة؟","ما المؤهلات الأكاديمية المطلوبة؟","متى تُطبّق أنظمة العمل ولوائحه؟"]},
+"lead-nav":{0:["ظروف العمل والراتب","التقدير من المدير","الإنجاز وإتمام المهام","المسؤولية والنمو الوظيفي"],2:["الربط بين الجهد والأداء والمكافأة ذات القيمة","مقارنة الموظف مدخلاته ومخرجاته بزملائه","إشباع الحاجات الإنسانية بترتيب هرمي ثابت","السمات القيادية الفطرية لدى المدير المباشر"]},
+"ethics":{0:["الإفصاح عن القرابة والانسحاب من قرار الاختيار","إكمال المقابلة بموضوعية تامة دون إبلاغ أحد","رفض المرشح تلقائيًا تجنبًا لأي شبهة محاباة","تأجيل التوظيف حتى يتقدم مرشحون آخرون"],1:["بناء بيئة وسياسات تعكس القيم الأخلاقية في المؤسسة","الالتزام الشخصي بالصدق والأمانة في كل تعاملاته","تمثيل الموظفين أمام الإدارة في النزاعات العمالية","مراجعة عقود العمل والتأكد من سلامتها القانونية"],2:["إخفاء هوية المشاركين في الاستبيانات","نشر رواتب الإدارة العليا للجميع بشفافية","جمع آراء الزملاء في تقييم 360 درجة","اعتماد الأقدمية معيارًا وحيدًا للترقية"]},
+"dei":{0:["يعطي كل فرد ما يحتاجه ليحصل على فرصة عادلة","يعطي الجميع الموارد نفسها بالقدر نفسه تمامًا","يركّز على زيادة أعداد الفئات الأقل تمثيلًا","يطبّق المعايير نفسها على الجميع بغض النظر عن ظروفهم"],2:["مراجعة الأجور (Pay audit)","تخصيص غرف للصلاة والإرضاع","التدريب على التحيزات غير الواعية","إنشاء مجموعات موارد الموظفين"]},
+"rel":{1:["المساومة القائمة على المصالح","المساومة القائمة على المواقف","المزايدة بين العروض المتنافسة","التجنب وتأجيل النقاش"]},
+"acumen":{1:["المنظور القانوني","المنظور المالي","منظور العملاء","منظور التعلم والنمو"]},
+"consult":{0:["إذابة، تغيير، إعادة تجميد","إنكار، غضب، مساومة، قبول","تشكّل، عصف، توافق، أداء","تحليل، تصميم، تطوير، تقييم"],1:["خلق الإحساس بالإلحاح","تشكيل تحالف قيادي قوي","صياغة الرؤية والإستراتيجية","تحقيق مكاسب سريعة ملموسة"],2:["تجنّب المبالغة في الوعود","الاكتشاف وجمع المعلومات","تتبع المشكلة حتى حلها","التعاطف مع العميل"]},
+"analytic":{2:["أنهما يتغيران معًا دون إثبات السببية","أن التدريب سبب تحسن الأداء حتمًا","أن البيانات تحتاج تنقية قبل التحليل","أن حجم العينة غير كافٍ للاستنتاج"]},
+"ld":{1:["الخبرة العملية والمهام","الدورات التدريبية الرسمية","التعلم من الزملاء والمديرين","القراءة والتعلم الذاتي"]},
+"hrstruct":{1:["شريك أعمال الموارد البشرية","أخصائي في مركز التميز","موظف في مركز الخدمات المشتركة","أخصائي رواتب ومزايا"]},
+"er":{0:["المحكّم يصدر قرارًا ملزمًا عادةً، والوسيط لا","الوسيط يصدر حكمًا نهائيًا كالقاضي","التحكيم غير ملزم دائمًا بخلاف الوساطة","لا فرق جوهري، فكلاهما يصدر قرارًا"],1:["الإنذار الشفهي","إنهاء الخدمة","خفض الدرجة الوظيفية","الإيقاف عن العمل"]},
+"csr":{1:["إعداد دراسة الجدوى","اختيار المستفيدين","تحديد مؤشرات الأداء","تنظيم المتطوعين"],2:["إدارة سلسلة التوريد ضمن الاستدامة","الاستعانة بمصادر خارجية","التسوية البديلة للمنازعات","الخدمة الذاتية الإلكترونية"]}
+};
+(window.EXTRA_T||[]).forEach(t=>T.push(t));Object.assign(G,window.EXTRA_G||{});Object.assign(SJ,window.EXTRA_SJ||{});
+T.forEach(t=>{t.sj=SJ[t.id]||[];const f=KFIX[t.id];if(f)for(const k in f)t.q[k][1]=f[k];((window.XQ||{})[t.id]||[]).forEach(q=>t.q.push(q));((window.XSJ||{})[t.id]||[]).forEach(q=>t.sj.push(q))});
+
+/* ---------- state ---------- */
+let S={done:{},seen:{},known:{},again:{},fs:17,last:"intro"};
+try{const r=localStorage.getItem("bask-study");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("bask-study",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(T.map((t,i)=>[t.id,Object.assign(t,{i})]));
+const col=g=>G[g].c;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const applyFs=()=>document.documentElement.style.setProperty("--fs",S.fs+"px");
+applyFs();
+
+/* ---------- map ---------- */
+function renderMap(){
+  const n=T.filter(t=>S.done[t.id]).length;
+  $("pct").textContent=Math.round(n/T.length*100)+"%";
+  $("pcttxt").textContent=n+" من "+T.length+" موضوعًا متقنًا";
+  $("seg").innerHTML=T.map(t=>`<i style="flex:1;background:${S.done[t.id]?col(t.g):S.seen[t.id]?`color-mix(in srgb,${col(t.g)} 30%,var(--surf2))`:"var(--surf2)"}"></i>`).join("");
+  const hx=t=>`<button class="hex ${S.done[t.id]?"done":S.seen[t.id]?"seen":""}" data-go="${t.id}" aria-label="${t.n}" style="--c:${col(t.g)}"><span class="in">${t.n}${S.done[t.id]?"<small>✓ متقن</small>":(t.id==="dei"||t.id==="global")?"<small>ضمن العقلية الشاملة في نسخة 2026</small>":""}</span></button>`;
+  $("introhex").innerHTML=hx(byId.intro);
+  const grp=g=>{const ts=T.filter(t=>t.g===g),d=ts.filter(t=>S.done[t.id]).length;
+    return `<div class="grp ${["ppl","org","wp"].includes(g)?"k":""}" style="--c:${col(g)}"><div class="gl"><h3>${G[g].n}</h3><p>${G[g].d} · ${d} من ${ts.length} متقن</p></div><div class="comb">${ts.map(hx).join("")}</div></div>`};
+  $("groups").innerHTML=`<div class="row" style="grid-column:1/-1;margin-top:0">الكفاءات السلوكية: كيف تطبّق المعرفة</div>`+["lead","inter","biz"].map(grp).join("")+`<div class="row" style="grid-column:1/-1">الخبرة في الموارد البشرية: 13 مجالًا مطلوبًا لاختبارك (قوانين العمل الأمريكية مستثناة)</div>`+["ppl","org","wp"].map(grp).join("")+(G.extra?`<div class="row" style="grid-column:1/-1">فصل إضافي: دراسة SHRM مينا عن الذكاء الاصطناعي في مكان العمل</div>`+grp("extra"):"");
+  const nx=T.find(t=>!S.done[t.id]);
+  $("resume").textContent=n?(nx?"تابع: "+nx.n+" ←":"راجع من البداية ←"):"ابدأ المذاكرة ←";
+  $("resume").href="#t-"+(nx?nx.id:"intro");
+}
+$("v-map").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)location.hash="t-"+b.dataset.go});
+
+/* ---------- study ---------- */
+function renderSide(cur){
+  let h="";Object.keys(G).forEach(g=>{h+=`<h4>${G[g].n}</h4>`+T.filter(t=>t.g===g).map(t=>`<a href="#t-${t.id}" class="${t.id===cur?"on":""} ${S.done[t.id]?"done":""}" style="--c:${col(t.g)}"><i></i>${t.n}</a>`).join("")});
+  $("side").innerHTML=h;
+  $("pick").innerHTML=Object.keys(G).map(g=>`<optgroup label="${G[g].n}">${T.filter(t=>t.g===g).map(t=>`<option value="${t.id}" ${t.id===cur?"selected":""}>${S.done[t.id]?"✓ ":""}${t.n}</option>`).join("")}</optgroup>`).join("");
+}
+$("pick").addEventListener("change",e=>location.hash="t-"+e.target.value);
+function optsHtml(q){
+  const order=shuffle(q[1].map((_,i)=>i));
+  return `<div class="opts">${order.map(i=>`<button class="opt" data-i="${i}" data-c="${q[2]}">${q[1][i]}</button>`).join("")}</div><div class="why">${q[3]}</div>`;
+}
+const qHtml=(q,sj)=>`<div class="q">${sj?'<span class="qt">سؤال موقف</span>':""}<p>${q[0]}</p>${optsHtml(q)}</div>`;
+function answer(btn){
+  const box=btn.closest(".q");if(box.dataset.a)return;box.dataset.a=1;
+  const ok=btn.dataset.i===btn.dataset.c;
+  box.querySelectorAll(".opt").forEach(o=>{if(o.dataset.i===o.dataset.c)o.classList.add("right")});
+  if(!ok)btn.classList.add("wrong");
+  const w=box.querySelector(".why");w.innerHTML=(ok?"<b style='color:var(--ok)'>صحيح. </b>":"<b style='color:var(--bad)'>ليس تمامًا. </b>")+w.innerHTML;w.classList.add("on");
+  return ok;
+}
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const piHtml=(pi,pa)=>(pi&&pi.length?`<div class="pis"><b>مؤشرات الإتقان لجميع المتخصصين (مستوى SHRM-CP)</b>${li(pi)}</div>`:"")+(pa&&pa.length?`<details class="adv"><summary>مؤشرات المستوى المتقدم (SHRM-SCP) — للاطلاع</summary>${li(pa)}</details>`:"");
+function old(t){return `${t.sub.length?`<div class="sec"><h3>${t.id==="intro"?"مفاهيم أساسية":"الكفاءات الفرعية"} <span>${t.sub.length}</span></h3><div class="subs">${t.sub.map(s=>`<div class="card"><h4>${s[0]}</h4><p>${s[1]}</p><div class="ex">${s[2]}</div></div>`).join("")}</div></div>`:""}
+  <div class="sec"><h3>المفاهيم الرئيسية <span>${t.c.length}</span></h3><div class="cons">${t.c.map(k=>`<div class="con"><h4>${k[0]}</h4><div class="chips">${k[1].split("،").map(x=>`<span>${x.trim()}</span>`).join("")}</div>${k[2]&&k[2]!=="—"?`<div class="ex">${k[2]}</div>`:""}</div>`).join("")}</div></div>`}
+function renderBK(t,B){
+  const nItems=B.c.reduce((a,k)=>a+k[2].length,0);
+  return `${B.sub&&B.sub.length?`<div class="sec" id="s-sub"><h3>الكفاءات الفرعية <span>${B.sub.length}</span></h3><div class="subs">${B.sub.map(s=>`<div class="card"><h4>${s[0]}</h4><p>${s[1]}</p><div class="ex">${s[2]}</div>${piHtml(s[3],s[4])}</div>`).join("")}</div></div>`:""}
+  ${B.pi?`<div class="sec" id="s-pi"><h3>مؤشرات الإتقان</h3>${piHtml(B.pi,B.pa)}</div>`:""}
+  <div class="sec" id="s-con"><h3>المفاهيم الرئيسية <span>${B.c.length} مفاهيم · ${nItems} بندًا مشروحًا</span></h3>${B.c.map((k,i)=>`<div class="ccard" id="s-c${i}"><h4>${k[0]} <span>${k[2].length}</span></h4><p>${k[1]}</p><div class="items ${k[2].some(it=>it[3])?"wide":""}">${k[2].map(it=>`<div class="item"><b>${it[0]}</b>${it[1]&&it[1]!=="—"?`<p>${it[1]}</p>`:""}${it[2]&&it[2]!=="—"?`<div class="ex">${it[2]}</div>`:""}${it[3]?`<dl class="rows">${it[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:""}</div>`).join("")}</div>${k[3]||""}</div>`).join("")}</div>`;
+}
+function renderStudy(id){
+  const t=byId[id]||T[0];S.last=t.id;S.seen[t.id]=1;save();renderSide(t.id);
+  const c=col(t.g),prev=T[t.i-1],next=T[t.i+1];
+  const B=BK[t.id];
+  $("art").style.setProperty("--c",c);
+  $("art").innerHTML=`
+  <div class="band" style="--c:${c}"><small>${G[t.g].n}</small><h2>${t.n}</h2><p>${t.s}</p></div>
+  ${B&&B.note?`<div class="note26">${B.note}</div>`:""}
+  ${B?`<div class="toc" id="toc">${B.sub&&B.sub.length?`<button data-j="s-sub">الكفاءات الفرعية</button>`:""}${B.pi?`<button data-j="s-pi">مؤشرات الإتقان</button>`:""}${B.c.map((k,i)=>`<button data-j="s-c${i}">${k[0]}</button>`).join("")}<button data-j="tq">اختبر نفسك</button></div>`:""}
+  <div class="sec"><h3>التعريف</h3><p class="def">${t.d}</p>
+  <div class="hook"><b>مفتاح الحفظ</b><span>${t.h}</span></div></div>
+  ${B?renderBK(t,B):old(t)}
+  <div class="sec"><h3>موقف عملي</h3><div class="scene"><p>${t.sc}</p></div></div>
+  <div class="sec" id="tq">${t.sj.length?`<h3>أسئلة المواقف <span>${t.sj.length} · اختر أفضل تصرف</span></h3>${t.sj.map(q=>qHtml(q,1)).join("")}`:""}
+  <h3 style="margin-top:${t.sj.length?"26px":"0"}">أسئلة المعرفة <span>${t.q.length}</span></h3>${t.q.map(q=>qHtml(q)).join("")}</div>
+  <div class="foot">
+    ${prev?`<a class="btn" href="#t-${prev.id}" style="text-decoration:none;color:inherit;display:flex;align-items:center">→ ${prev.n}</a>`:"<span></span>"}
+    <button class="btn main ${S.done[t.id]?"is":""}" id="mark">${S.done[t.id]?"✓ متقن — إلغاء":"أتقنت هذا الموضوع"}</button>
+    ${next?`<a class="btn" href="#t-${next.id}" style="text-decoration:none;color:inherit;display:flex;align-items:center">${next.n} ←</a>`:"<span></span>"}
+  </div>`;
+  $("tq").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)answer(b)});
+  const tc=$("toc");if(tc)tc.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth"})});
+  $("mark").addEventListener("click",()=>{if(S.done[t.id])delete S.done[t.id];else S.done[t.id]=1;save();renderStudy(t.id)});
+}
+
+/* ---------- cards ---------- */
+T.forEach(t=>{const B=BK[t.id];if(B)B.c.forEach(k=>k[2].forEach(it=>{const body=(it[1]!=="—"?it[1]:"")+(it[3]?it[3].map(r=>"<br><b>"+r[0]+":</b> "+r[1]).join(""):"");if(!body)return;GL.push([it[0],body+(it[2]!=="—"?"<em>مثال: "+it[2]+"</em>":""),t.g,t.n+" · "+k[0]])}))});
+(window.GLX||[]).forEach(x=>GL.push(x));
+let deck=[],ci=0,flip=false,onlyAgain=false;
+$("cfilter").innerHTML=`<option value="all">كل البطاقات (${GL.length})</option>`+Object.keys(G).map(g=>`<option value="${g}">${G[g].n}</option>`).join("");
+function buildDeck(sh){
+  const f=$("cfilter").value;
+  deck=GL.map((x,i)=>i).filter(i=>(f==="all"||GL[i][2]===f)&&(!onlyAgain||S.again[i]));
+  if(sh)deck=shuffle(deck);ci=0;flip=false;renderCard();
+}
+function renderCard(){
+  $("known").textContent=Object.keys(S.known).length;
+  $("conly").textContent=onlyAgain?"كل البطاقات":"المراجعة فقط ("+Object.keys(S.again).length+")";
+  const fc=$("fc");
+  if(!deck.length){fc.style.setProperty("--c","var(--acc)");fc.innerHTML=`<div class="back">لا توجد بطاقات هنا. ${onlyAgain?"لم تضع أي بطاقة في المراجعة بعد.":""}</div>`;$("ccount").textContent="0 / 0";return}
+  const g=GL[deck[ci]];fc.style.setProperty("--c",col(g[2]));
+  fc.innerHTML=`<span class="tag">${g[3]||G[g[2]].n}${S.known[deck[ci]]?" · ✓ أعرفها":""}</span>`+(flip?`<div class="back fadein"><b>${g[0]}</b><br>${g[1]}</div>`:`<div class="front fadein">${g[0]}</div>`)+`<span class="hint">${flip?"انقر للرجوع":"انقر لإظهار التعريف"}</span>`;
+  $("ccount").textContent=(ci+1)+" / "+deck.length;
+}
+const cmove=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;flip=false;renderCard()};
+$("fc").addEventListener("click",()=>{flip=!flip;renderCard()});
+$("cnext").addEventListener("click",()=>cmove(1));
+$("cprev").addEventListener("click",()=>cmove(-1));
+$("cknow").addEventListener("click",()=>{if(!deck.length)return;const k=deck[ci];S.known[k]=1;delete S.again[k];save();if(onlyAgain){buildDeck(false)}else cmove(1)});
+$("cagain").addEventListener("click",()=>{if(!deck.length)return;const k=deck[ci];S.again[k]=1;delete S.known[k];save();cmove(1)});
+$("cshuf").addEventListener("click",()=>buildDeck(true));
+$("conly").addEventListener("click",()=>{onlyAgain=!onlyAgain;buildDeck(false)});
+$("cfilter").addEventListener("change",()=>buildDeck(false));
+document.addEventListener("keydown",e=>{
+  if(!$("v-cards").classList.contains("on")||e.target.tagName==="SELECT")return;
+  if(e.key===" "){e.preventDefault();flip=!flip;renderCard()}
+  if(e.key==="ArrowLeft")cmove(1);if(e.key==="ArrowRight")cmove(-1);
+});
+
+/* ---------- quiz ---------- */
+const FOCUS=["ppl","org","biz","inter"];
+$("qfilter").innerHTML=`<option value="all">كل المواضيع</option><option value="focus">أقسام التركيز الأربعة</option>`+Object.keys(G).map(g=>`<option value="${g}">${G[g].n}</option>`).join("");
+let QZ=null;
+function newQuiz(){
+  const f=$("qfilter").value,n=+$("qn").value;
+  const ty=$("qtype").value,pool=[];T.forEach(t=>{if(f==="all"||t.g===f||(f==="focus"&&FOCUS.includes(t.g))){if(ty!=="sj")t.q.forEach(q=>pool.push([t,q,0]));if(ty!=="q")t.sj.forEach(q=>pool.push([t,q,1]))}});
+  QZ={items:shuffle(pool).slice(0,n),i:0,score:0,wrong:[]};renderQuiz();
+}
+function renderQuiz(){
+  if(!QZ){newQuiz();return}
+  const box=$("qbox");$("qbar").style.width=(QZ.i/QZ.items.length*100)+"%";
+  if(QZ.i>=QZ.items.length){
+    const p=Math.round(QZ.score/QZ.items.length*100);
+    box.innerHTML=`<div class="qbig res"><b>${p}%</b><p>${QZ.score} إجابات صحيحة من ${QZ.items.length}. ${p>=80?"أداء ممتاز، استمر.":p>=60?"جيد، راجع المواضيع أدناه.":"راجع المواضيع أدناه ثم أعد المحاولة."}</p>${QZ.wrong.length?`<div class="rev"><h3 style="font-size:18px">لمراجعتها</h3>${QZ.wrong.map(([t,q])=>`<div>${q[0]}<br><b>الإجابة:</b> ${q[1][q[2]]}<br><span style="color:var(--mut)">${q[3]}</span> — <a href="#t-${t.id}">${t.n}</a></div>`).join("")}</div>`:""}<p style="margin-top:20px"><button class="btn main" style="--c:var(--acc)" id="qagain">اختبار جديد</button></p></div>`;
+    $("qagain").addEventListener("click",newQuiz);return;
+  }
+  const [t,q,isSj]=QZ.items[QZ.i];
+  box.innerHTML=`<div class="qbig" style="--c:${col(t.g)}"><span class="from">السؤال ${QZ.i+1} من ${QZ.items.length} · ${t.n} · ${isSj?"سؤال موقف":"سؤال معرفة"}</span><h2>${q[0]}</h2><div class="q" style="border:0;padding:0;background:none;margin:0">${optsHtml(q)}</div><p style="margin-top:16px;text-align:end"><button class="btn main" id="qnext" style="--c:var(--ink);color:var(--bg);visibility:hidden">التالي ←</button></p></div>`;
+  box.querySelector(".opts").addEventListener("click",e=>{
+    const b=e.target.closest(".opt");if(!b)return;const r=answer(b);if(r===undefined)return;
+    if(r)QZ.score++;else QZ.wrong.push([t,q]);$("qnext").style.visibility="visible";$("qnext").focus();
+  });
+  $("qnext").addEventListener("click",()=>{QZ.i++;renderQuiz()});
+}
+$("qstart").addEventListener("click",newQuiz);
+
+/* ---------- timer ---------- */
+let tLeft=25*60,tRun=null,tFocus=true;
+const tShow=()=>{$("tclock").textContent=String(Math.floor(tLeft/60)).padStart(2,"0")+":"+String(tLeft%60).padStart(2,"0");$("tmode").textContent=tFocus?"تركيز":"استراحة";$("tgo").textContent=tRun?"❚❚":"▶"};
+$("tgo").addEventListener("click",()=>{
+  if(tRun){clearInterval(tRun);tRun=null}else{tRun=setInterval(()=>{tLeft--;if(tLeft<=0){tFocus=!tFocus;tLeft=(tFocus?25:5)*60;document.title=tFocus?"عودة للتركيز":"وقت الاستراحة"}tShow()},1000)}tShow()});
+$("treset").addEventListener("click",()=>{clearInterval(tRun);tRun=null;tFocus=true;tLeft=25*60;document.title="مذاكرة SHRM BASK";tShow()});
+tShow();
+$("fplus").addEventListener("click",()=>{S.fs=Math.min(22,S.fs+1);applyFs();save()});
+$("fminus").addEventListener("click",()=>{S.fs=Math.max(15,S.fs-1);applyFs();save()});
+
+/* ---------- router ---------- */
+function route(){
+  let h=location.hash.slice(1)||"map",v=h;
+  if(h.startsWith("t-")){v="study"}else if(h==="study"){v="study";h="t-"+S.last}
+  if(!["map","study","cards","quiz"].includes(v))v="map";
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+  scrollTo(0,0);
+  if(v==="map")renderMap();
+  if(v==="study")renderStudy(h.slice(2));
+  if(v==="cards"&&!deck.length)buildDeck(false);else if(v==="cards")renderCard();
+  if(v==="quiz")renderQuiz();
+}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
